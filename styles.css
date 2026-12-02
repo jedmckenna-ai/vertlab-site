@@ -1,6 +1,6 @@
 /* ==========================================================================
    VertLab — vertlab.app
-   White ground, near-black ink, electric athletic red (#DC2626 -> #FF2E4C),
+   White ground, near-black ink, athletic red (#DC2626 -> #FF2E4C),
    bold condensed italic poster caps, double speed-bar slashes, and clean cards.
    ========================================================================== */
 
@@ -13,21 +13,21 @@
   --grad-deep: linear-gradient(150deg, #880e1f 0%, #dc2626 55%, #ff2e4c 100%);
 
   --ink: #0a0a0c;
-  --ink-2: rgba(10, 10, 12, 0.64);
-  --ink-3: rgba(10, 10, 12, 0.44);
+  --ink-2: rgba(10, 10, 12, 0.66);
+  --ink-3: rgba(10, 10, 12, 0.45);
   --line: rgba(10, 10, 12, 0.09);
+  --line-strong: rgba(10, 10, 12, 0.18);
 
   --bg: #ffffff;
   --bg-2: #faf4f5;
   --bg-3: #fdecee;
   --card: #ffffff;
 
-  --gold: #ffc533;
   --ok: #12b76a;
 
   --radius: 22px;
-  --shadow: 0 18px 50px -18px rgba(120, 14, 28, 0.28);
-  --shadow-sm: 0 6px 20px -8px rgba(120, 14, 28, 0.2);
+  --shadow: 0 18px 50px -18px rgba(120, 14, 28, 0.24);
+  --shadow-sm: 0 6px 20px -8px rgba(120, 14, 28, 0.18);
   --display: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
   --body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -51,7 +51,7 @@ body {
   font-family: var(--body);
   color: var(--ink);
   background: var(--bg);
-  line-height: 1.5;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -82,7 +82,7 @@ button {
   width: 100%;
   max-width: var(--max);
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 22px;
 }
 
 /* ---------- Typography ---------- */
@@ -97,7 +97,7 @@ button {
 }
 
 .h1 {
-  font-size: clamp(46px, 7.2vw, 86px);
+  font-size: clamp(48px, 7.2vw, 88px);
 }
 
 .h2 {
@@ -110,7 +110,7 @@ button {
 
 .lead {
   font-size: 17px;
-  line-height: 1.6;
+  line-height: 1.62;
   color: var(--ink-2);
   max-width: 560px;
   margin: 16px 0 0;
@@ -120,7 +120,7 @@ button {
   color: var(--red);
 }
 
-/* Signature double speed-bar slashes */
+/* Double speed-bar slashes */
 .kicker {
   display: inline-flex;
   align-items: center;
@@ -162,7 +162,7 @@ button {
   padding: 11px 20px;
   border-radius: 999px;
   border: 1px solid transparent;
-  transition: transform 0.16s ease, opacity 0.16s ease, background-color 0.16s ease;
+  transition: transform 0.16s ease, opacity 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
 }
 
 .btn:active {
@@ -191,11 +191,11 @@ button {
 .btn-ghost {
   background: #ffffff;
   color: var(--ink);
-  border-color: var(--line);
+  border-color: var(--line-strong);
 }
 
 .btn-ghost:hover {
-  border-color: rgba(10, 10, 12, 0.24);
+  border-color: var(--ink);
   background: var(--bg-2);
 }
 
@@ -205,70 +205,88 @@ button {
   font-size: 15px;
 }
 
-/* ---------- Header & Top Ribbon ---------- */
-.nav {
+/* ---------- Sticky Header (Gratefuller layout + enlarged VertLab logo) ---------- */
+.site-header {
   position: sticky;
   top: 0;
-  z-index: 60;
-  background: rgba(255, 255, 255, 0.9);
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
 }
 
-.nav .wrap {
+.nav-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 70px;
+  height: 78px;
   gap: 20px;
 }
 
-.brand {
+.brand-link {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 11px;
   font-family: var(--display);
-  font-size: 27px;
+  font-size: 31px;
   font-weight: 800;
   font-style: italic;
   text-transform: uppercase;
   letter-spacing: 0.02em;
   color: var(--ink);
+  line-height: 1;
 }
 
-.brand img {
-  width: 38px;
-  height: 38px;
+.brand-link img {
+  width: 52px;
+  height: 52px;
   object-fit: contain;
   mix-blend-mode: multiply;
+  flex-shrink: 0;
 }
 
-.brand span em {
+.brand-link span em {
   font-style: italic;
   color: var(--red);
 }
 
-.nav-links {
+.nav-menu {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 30px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-.nav-links a:not(.btn) {
+.nav-link {
   font-size: 14.5px;
   font-weight: 600;
   color: var(--ink-2);
+  padding: 6px 2px;
+  transition: color 0.16s ease;
 }
 
-.nav-links a:not(.btn):hover {
+.nav-link:hover,
+.nav-link.active {
   color: var(--ink);
+}
+
+.nav-link.active {
+  color: var(--red);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .mobile-menu-btn {
   display: none;
   background: #ffffff;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   border-radius: 10px;
   padding: 7px 12px;
   font-size: 13.5px;
@@ -276,7 +294,7 @@ button {
   color: var(--ink);
 }
 
-/* Announcement banner right below navbar (WrestleAI style) */
+/* Top announcement bar */
 .trial-banner {
   background: var(--grad-deep);
   color: #ffffff;
@@ -307,7 +325,7 @@ section {
 }
 
 .section {
-  padding: 92px 0;
+  padding: 90px 0;
 }
 
 .section-tight {
@@ -337,9 +355,9 @@ section {
   margin-right: auto;
 }
 
-/* ---------- Home Hero (WrestleAI exact 2-column split + dual angled phones) ---------- */
+/* ---------- Hero Section ---------- */
 .hero {
-  padding: 56px 0 44px;
+  padding: 56px 0 46px;
   overflow: hidden;
 }
 
@@ -361,16 +379,21 @@ section {
 
 .hero .wrap {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: 1.06fr 0.94fr;
   gap: 48px;
   align-items: center;
 }
 
+/* Store Badges with Gratefuller-style Coming Soon Overlay */
+.hero-actions {
+  margin-top: 28px;
+}
+
 .store-badges {
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 28px;
+  align-items: center;
 }
 
 .store-badge {
@@ -382,59 +405,137 @@ section {
   background: var(--ink);
   color: #ffffff;
   border: 1px solid var(--ink);
-  transition: transform 0.15s ease, opacity 0.15s ease;
-}
-
-.store-badge:hover {
-  transform: translateY(-1px);
-  opacity: 0.94;
+  text-decoration: none;
 }
 
 .store-badge.light {
   background: #ffffff;
   color: var(--ink);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--line-strong);
 }
 
-.store-badge small {
-  display: block;
-  font-size: 10px;
-  font-weight: 600;
-  opacity: 0.78;
-  line-height: 1.1;
-}
-
-.store-badge b {
-  display: block;
-  font-size: 15px;
-  font-weight: 800;
+.store-badge-text {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
   line-height: 1.15;
 }
 
-.hero-proof {
+.store-badge-kicker {
+  font-size: 10px;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+.store-badge-title {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.store-badges.is-coming-soon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.store-badges.is-coming-soon .store-badge {
+  opacity: 0.64;
+  filter: saturate(0.75);
+  pointer-events: none;
+  user-select: none;
+}
+
+.coming-soon-cover {
+  position: absolute;
+  inset: -5px;
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 24px;
-  color: var(--ink-2);
-  font-size: 14px;
-  font-weight: 600;
+  justify-content: center;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(1px);
+  -webkit-backdrop-filter: blur(1px);
+  text-decoration: none;
+  transition: background-color 0.18s ease;
 }
 
-.stars {
+.coming-soon-cover:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.coming-soon-pill {
   display: inline-flex;
-  gap: 2px;
-  color: var(--gold);
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  color: var(--red-deep);
+  border: 1.5px solid rgba(220, 38, 38, 0.32);
+  border-radius: 999px;
+  padding: 7px 18px;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 8px 22px rgba(13, 15, 18, 0.16);
 }
 
-.stars svg {
-  width: 16px;
-  height: 16px;
+/* Inline Early Access Waitlist Card (Gratefuller pattern) */
+.waitlist-card {
+  margin-top: 22px;
+  padding: 18px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-sm);
+  max-width: 480px;
 }
 
-/* Dual overlapping angled phones */
+.waitlist-label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.waitlist-form {
+  display: flex;
+  gap: 8px;
+}
+
+.waitlist-input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-2);
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.waitlist-input:focus {
+  outline: 2px solid rgba(220, 38, 38, 0.3);
+  border-color: var(--red);
+  background: #ffffff;
+}
+
+.waitlist-note {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.waitlist-status {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #047857;
+  min-height: 18px;
+}
+
+/* Dual overlapping angled hero phones */
 .hero-visual {
   position: relative;
   height: 610px;
@@ -461,7 +562,7 @@ section {
   box-shadow: 0 34px 60px -16px rgba(92, 6, 16, 0.36);
   border: 1px solid rgba(255, 255, 255, 0.14);
   cursor: pointer;
-  transition: transform 0.25s ease, z-index 0.2s ease;
+  transition: transform 0.25s ease;
 }
 
 .hero-visual .phone.a {
@@ -519,9 +620,9 @@ section {
 }
 
 .p-brand img {
-  width: 18px;
-  height: 18px;
-  border-radius: 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
   background: #ffffff;
   padding: 1px;
 }
@@ -622,7 +723,7 @@ section {
   height: 100%;
 }
 
-/* Floating white chips with red gradient square badge */
+/* Floating white chips */
 .chip-float {
   position: absolute;
   z-index: 5;
@@ -668,61 +769,299 @@ section {
   bottom: 112px;
 }
 
-/* ---------- 4-Card Stats Strip ---------- */
-.stats {
+/* ---------- 3-Step How It Works ---------- */
+.steps {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
 }
 
-.stat {
-  padding: 24px;
+.step {
+  padding: 28px;
   border-radius: var(--radius);
   background: #ffffff;
   border: 1px solid var(--line);
 }
 
-.stat b {
-  display: block;
+.step .num {
   font-family: var(--display);
   font-style: italic;
   font-weight: 800;
-  font-size: 44px;
-  line-height: 1;
-  margin-bottom: 6px;
+  font-size: 64px;
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--red);
 }
 
-.stat span {
+.step h3 {
+  margin: 14px 0 6px;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.step p {
+  margin: 0;
   color: var(--ink-2);
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 15px;
 }
 
-/* ---------- "Built in the Lab" Vision Engine Section ---------- */
+/* ---------- Core Features 6-Card Bento Grid ---------- */
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.feature {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #ffffff;
+  border: 1px solid var(--line);
+  padding: 26px 24px 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 465px;
+}
+
+.feature h3 {
+  margin: 10px 0 8px;
+}
+
+.feature p {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+.feature.red-card {
+  background: var(--grad-deep);
+  color: #ffffff;
+  border: 0;
+  box-shadow: var(--shadow);
+}
+
+.feature.red-card p {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.feature.red-card .kicker {
+  color: #ffffff;
+}
+
+.feature-shot {
+  margin-top: auto;
+  padding-top: 22px;
+}
+
+.mini-screen {
+  background: #12080a;
+  color: #ffffff;
+  border-radius: 20px 20px 0 0;
+  padding: 16px 15px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 0;
+  box-shadow: 0 -4px 24px rgba(10, 10, 12, 0.14);
+}
+
+.mini-screen.light-screen {
+  background: var(--bg-2);
+  color: var(--ink);
+  border-color: var(--line);
+  box-shadow: none;
+}
+
+.mini-screen.tilted {
+  transform: rotate(-2.5deg) translateY(8px);
+}
+
+.bio-mini-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.bio-mini {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.bio-mini small {
+  display: block;
+  font-size: 10px;
+  color: var(--ink-3);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.bio-mini strong {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 26px;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.bio-mini em {
+  display: block;
+  font-style: normal;
+  font-size: 10.5px;
+  color: var(--red);
+  font-weight: 700;
+}
+
+.kf-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.kf-pills span {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: var(--bg-3);
+  color: var(--red-deep);
+}
+
+.gym-thumb {
+  height: 86px;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.gym-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ex-row-mini {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.ex-row-mini:last-child {
+  border-bottom: 0;
+}
+
+.ex-row-mini span:last-child {
+  font-family: var(--mono);
+  color: var(--red);
+}
+
+.coach-chips-mini {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.coach-chip-mini {
+  border: 1px solid var(--line);
+  background: #ffffff;
+  color: var(--ink-2);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 9px;
+  border-radius: 999px;
+}
+
+.coach-chip-mini.active {
+  background: var(--red);
+  border-color: var(--red);
+  color: #ffffff;
+}
+
+.coach-q-mini {
+  background: var(--red);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 8px 11px;
+  border-radius: 12px 12px 3px 12px;
+  margin-bottom: 8px;
+}
+
+.coach-a-mini {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 12px 12px 12px 3px;
+  padding: 10px;
+  font-size: 11.5px;
+  color: var(--ink-2);
+}
+
+.coach-a-mini b {
+  display: block;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.coach-a-mini ul {
+  margin: 0;
+  padding-left: 15px;
+}
+
+.lib-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.lib-tags span {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+}
+
+/* ---------- Technology Section ("Powered by Physics. Enhanced by AI.") ---------- */
 .lab-grid {
   display: grid;
   grid-template-columns: 0.98fr 1.02fr;
   gap: 44px;
-  align-items: center;
+  align-items: start;
 }
 
-.lab-feats {
+.tech-punchline {
+  margin: 18px 0 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.tech-pillars {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  margin-top: 26px;
+  gap: 14px;
+  margin-top: 24px;
 }
 
-.lab-feat {
+.tech-pillar {
   display: flex;
   align-items: flex-start;
-  gap: 14px;
+  gap: 12px;
 }
 
-.lab-feat i {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
+.tech-pillar i {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
   background: var(--bg-3);
   color: var(--red);
   display: grid;
@@ -730,15 +1069,68 @@ section {
   flex-shrink: 0;
 }
 
-.lab-feat b {
+.tech-pillar b {
   display: block;
-  font-size: 15.5px;
+  font-size: 15px;
   margin-bottom: 2px;
 }
 
-.lab-feat span {
+.tech-pillar span {
   font-size: 14px;
   color: var(--ink-2);
+}
+
+/* Expandable Technical Details Accordion */
+.tech-details {
+  margin-top: 24px;
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.tech-details summary {
+  padding: 15px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tech-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.tech-details summary::after {
+  content: '+';
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--red);
+  line-height: 1;
+}
+
+.tech-details[open] summary::after {
+  content: '−';
+}
+
+.tech-details-body {
+  padding: 0 18px 18px;
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+  color: var(--ink-2);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 14px;
+}
+
+.tech-details-body p {
+  margin: 0;
 }
 
 .lab-media {
@@ -757,7 +1149,7 @@ section {
   color: #ffffff;
   border: 1px solid var(--line);
   box-shadow: var(--shadow);
-  min-height: 380px;
+  min-height: 375px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -766,7 +1158,7 @@ section {
 .lab-clip-photo {
   position: relative;
   flex: 1;
-  min-height: 330px;
+  min-height: 325px;
 }
 
 .lab-clip-photo img {
@@ -789,7 +1181,7 @@ section {
   left: 12px;
   padding: 5px 10px;
   border-radius: 999px;
-  background: rgba(10, 10, 12, 0.78);
+  background: rgba(10, 10, 12, 0.8);
   color: #ffffff;
   font-family: var(--mono);
   font-size: 11px;
@@ -802,12 +1194,11 @@ section {
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  background: rgba(16, 8, 10, 0.94);
+  background: rgba(16, 8, 10, 0.95);
   color: #ffffff;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-/* Interactive Physics Frame Lab inside Card 2 */
 .lab-interactive {
   padding: 18px;
   background: #ffffff;
@@ -926,355 +1317,14 @@ section {
   color: var(--ink-3);
 }
 
-/* ---------- Core Features 6-Card Bento Grid (WrestleAI exact structure) ---------- */
-.features {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-}
-
-.feature {
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--radius);
-  background: #ffffff;
-  border: 1px solid var(--line);
-  padding: 26px 24px 0;
-  display: flex;
-  flex-direction: column;
-  min-height: 470px;
-}
-
-.feature h3 {
-  margin: 10px 0 8px;
-}
-
-.feature p {
-  margin: 0;
-  color: var(--ink-2);
-  font-size: 15px;
-}
-
-.feature.red-card {
-  background: var(--grad-deep);
-  color: #ffffff;
-  border: 0;
-  box-shadow: var(--shadow);
-}
-
-.feature.red-card p {
-  color: rgba(255, 255, 255, 0.85);
-}
-
-.feature.red-card .kicker {
-  color: #ffffff;
-}
-
-.feature-shot {
-  margin-top: auto;
-  padding-top: 22px;
-}
-
-.mini-screen {
-  background: #12080a;
-  color: #ffffff;
-  border-radius: 20px 20px 0 0;
-  padding: 16px 15px 18px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-bottom: 0;
-  box-shadow: 0 -4px 24px rgba(10, 10, 12, 0.14);
-}
-
-.mini-screen.light-screen {
-  background: var(--bg-2);
-  color: var(--ink);
-  border-color: var(--line);
-  box-shadow: none;
-}
-
-.mini-screen.tilted {
-  transform: rotate(-2.5deg) translateY(8px);
-}
-
-.bio-mini-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-
-.bio-mini {
-  background: #ffffff;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 10px;
-}
-
-.bio-mini small {
-  display: block;
-  font-size: 10px;
-  color: var(--ink-3);
-  font-weight: 700;
-  text-transform: uppercase;
-}
-
-.bio-mini strong {
-  font-family: var(--display);
-  font-style: italic;
-  font-size: 26px;
-  line-height: 1.05;
-  color: var(--ink);
-}
-
-.bio-mini em {
-  display: block;
-  font-style: normal;
-  font-size: 10.5px;
-  color: var(--red);
-  font-weight: 700;
-}
-
-.kf-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-
-.kf-pills span {
-  font-family: var(--mono);
-  font-size: 10px;
-  font-weight: 700;
-  padding: 3px 7px;
-  border-radius: 6px;
-  background: var(--bg-3);
-  color: var(--red-deep);
-}
-
-.gym-thumb {
-  height: 86px;
-  border-radius: 12px;
-  overflow: hidden;
-  margin-bottom: 10px;
-  position: relative;
-}
-
-.gym-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.ex-row-mini {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12.5px;
-  font-weight: 700;
-  padding: 7px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.ex-row-mini:last-child {
-  border-bottom: 0;
-}
-
-.ex-row-mini span:last-child {
-  font-family: var(--mono);
-  color: var(--red);
-}
-
-.coach-chips-mini {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  margin-bottom: 10px;
-}
-
-.coach-chip-mini {
-  border: 1px solid var(--line);
-  background: #ffffff;
-  color: var(--ink-2);
-  font-size: 11px;
-  font-weight: 700;
-  padding: 5px 9px;
-  border-radius: 999px;
-}
-
-.coach-chip-mini.active {
-  background: var(--red);
-  border-color: var(--red);
-  color: #ffffff;
-}
-
-.coach-q-mini {
-  background: var(--red);
-  color: #ffffff;
-  font-size: 11.5px;
-  font-weight: 700;
-  padding: 8px 11px;
-  border-radius: 12px 12px 3px 12px;
-  margin-bottom: 8px;
-}
-
-.coach-a-mini {
-  background: #ffffff;
-  border: 1px solid var(--line);
-  border-radius: 12px 12px 12px 3px;
-  padding: 10px;
-  font-size: 11.5px;
-  color: var(--ink-2);
-}
-
-.coach-a-mini b {
-  display: block;
-  color: var(--ink);
-  margin-bottom: 4px;
-}
-
-.coach-a-mini ul {
-  margin: 0;
-  padding-left: 15px;
-}
-
-.privacy-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.privacy-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: #ffffff;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 10px 12px;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.privacy-badge {
-  font-size: 10.5px;
-  font-weight: 800;
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: #ecfdf5;
-  color: #047857;
-}
-
-/* ---------- Steps (Hollow Red Outlined Display Numbers!) ---------- */
-.steps {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-}
-
-.step {
-  padding: 28px;
-  border-radius: var(--radius);
-  background: #ffffff;
-  border: 1px solid var(--line);
-}
-
-.step .num {
-  font-family: var(--display);
-  font-style: italic;
-  font-weight: 800;
-  font-size: 64px;
-  line-height: 0.8;
-  color: transparent;
-  -webkit-text-stroke: 2px var(--red);
-}
-
-.step h3 {
-  margin: 14px 0 6px;
-  font-size: 20px;
-  font-weight: 800;
-}
-
-.step p {
-  margin: 0;
-  color: var(--ink-2);
-  font-size: 15px;
-}
-
-/* ---------- 4-Card Mini Tool Strip ---------- */
-.mini-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
-}
-
-.mini {
-  padding: 20px;
-  border-radius: 18px;
-  background: #ffffff;
-  border: 1px solid var(--line);
-}
-
-.mini .ic {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: var(--bg-3);
-  color: var(--red);
-  display: grid;
-  place-items: center;
-  margin-bottom: 12px;
-}
-
-.mini b {
-  display: block;
-  font-size: 16px;
-  margin-bottom: 4px;
-}
-
-.mini span {
-  color: var(--ink-2);
-  font-size: 14px;
-}
-
-/* ---------- Reviews ---------- */
-.reviews {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-
-.review {
-  margin: 0;
-  padding: 24px;
-  border-radius: 20px;
-  background: #ffffff;
-  border: 1px solid var(--line);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.review q {
-  quotes: none;
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.48;
-  color: var(--ink);
-}
-
-.review cite {
-  font-style: normal;
-  color: var(--ink-3);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-/* ---------- Full-Width Red CTA Band (WrestleAI Signature) ---------- */
+/* ---------- Full-Width Red Early Access CTA Band ---------- */
 .cta-band {
   background: var(--grad-deep);
   color: #ffffff;
   border-radius: 30px;
   padding: 54px;
   display: grid;
-  grid-template-columns: 1.18fr 0.82fr;
+  grid-template-columns: 1.15fr 0.85fr;
   gap: 32px;
   align-items: center;
   overflow: hidden;
@@ -1283,7 +1333,7 @@ section {
 }
 
 .cta-band .lead {
-  color: rgba(255, 255, 255, 0.86);
+  color: rgba(255, 255, 255, 0.88);
 }
 
 .cta-band::after {
@@ -1299,27 +1349,59 @@ section {
   pointer-events: none;
 }
 
-.cta-actions {
-  display: grid;
-  gap: 12px;
+.cta-box {
   position: relative;
   z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
-.btn-translucent {
+.cta-waitlist {
+  display: flex;
+  gap: 8px;
+}
+
+.cta-input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
   background: rgba(255, 255, 255, 0.14);
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.36);
+  font-size: 14px;
 }
 
-.btn-translucent:hover {
-  background: rgba(255, 255, 255, 0.22);
+.cta-input::placeholder {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.cta-pricing-note {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.82);
+  margin: 0;
+}
+
+/* ---------- Blog Empty State Page ---------- */
+.blog-empty {
+  padding: 110px 0;
+  text-align: center;
+}
+
+.blog-empty-card {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 46px 32px;
+  border-radius: 26px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
 }
 
 /* ---------- Footer ---------- */
 .footer {
   border-top: 1px solid var(--line);
-  padding: 36px 0 48px;
+  padding: 38px 0 50px;
   background: #ffffff;
 }
 
@@ -1334,7 +1416,7 @@ section {
 .footer nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 22px;
   font-size: 14px;
   font-weight: 600;
   color: var(--ink-2);
@@ -1353,7 +1435,7 @@ section {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 100;
+  z-index: 120;
   background: rgba(10, 10, 12, 0.62);
   backdrop-filter: blur(6px);
   display: none;
@@ -1409,16 +1491,9 @@ section {
   width: 100%;
   padding: 12px 14px;
   border-radius: 12px;
-  border: 1px solid rgba(10, 10, 12, 0.18);
+  border: 1px solid var(--line-strong);
   font-size: 14px;
   color: var(--ink);
-}
-
-.modal-status {
-  font-size: 13px;
-  font-weight: 600;
-  color: #047857;
-  min-height: 20px;
 }
 
 /* ---------- Responsive ---------- */
@@ -1448,22 +1523,18 @@ section {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .mini-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .reviews,
   .steps {
     grid-template-columns: 1fr;
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 760px) {
   .section {
     padding: 66px 0;
   }
 
-  .nav-links {
+  .nav-menu,
+  .nav-right {
     display: none;
   }
 
@@ -1471,26 +1542,29 @@ section {
     display: inline-flex;
   }
 
-  .nav-links.mobile-open {
+  .nav-menu.mobile-open {
     display: flex;
     position: absolute;
-    top: 70px;
+    top: 78px;
     left: 0;
     right: 0;
     flex-direction: column;
     align-items: flex-start;
     background: #ffffff;
     border-bottom: 1px solid var(--line);
-    padding: 18px 20px 24px;
+    padding: 18px 22px 24px;
     gap: 16px;
     box-shadow: var(--shadow);
   }
 
-  .stats,
   .features,
-  .lab-media,
-  .mini-grid {
+  .lab-media {
     grid-template-columns: 1fr;
+  }
+
+  .waitlist-form,
+  .cta-waitlist {
+    flex-direction: column;
   }
 
   .cta-band {

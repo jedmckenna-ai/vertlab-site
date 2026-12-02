@@ -1,5 +1,5 @@
 // ============================================================================
-// VertLab Website — Interactive Dual Phones, Physics Frame Lab & AI Coach Demo
+// VertLab Website — Interactive Hero Phones, Frame Check, Coach & Early Access
 // ============================================================================
 
 const GRAVITY = 9.80665;
@@ -10,7 +10,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initHeroPhoneFocus();
   initPhysicsLab();
   initCoachDemo();
-  initTrialModal();
+  initWaitlistForms();
+  initContactModal();
 });
 
 function initMobileNav() {
@@ -58,6 +59,8 @@ function initPhysicsLab() {
   const landingEl = document.getElementById('lab-landing-frame');
   const formulaEl = document.getElementById('lab-formula');
 
+  if (!heightEl) return;
+
   function render() {
     const frameMs = 1000 / state.fps;
     const takeoffMs = state.takeoffFrame * frameMs;
@@ -67,14 +70,12 @@ function initPhysicsLab() {
     const inches = meters * METERS_TO_INCHES;
     const cm = meters * 100;
 
-    if (heightEl) heightEl.textContent = `${inches.toFixed(1)}"`;
+    heightEl.textContent = `${inches.toFixed(1)}"`;
     if (airtimeEl) airtimeEl.textContent = `${airtimeSec.toFixed(3)} s`;
     if (takeoffEl) takeoffEl.textContent = `fr ${state.takeoffFrame} (${Math.round(takeoffMs)}ms)`;
     if (landingEl) landingEl.textContent = `fr ${state.landingFrame} (${Math.round(landingMs)}ms)`;
     if (formulaEl) {
-      formulaEl.textContent = `${state.fps} FPS · h = 1/8·g·(${airtimeSec.toFixed(
-        3,
-      )}s)² = ${inches.toFixed(1)}" (${cm.toFixed(1)} cm)`;
+      formulaEl.textContent = `Interactive demo · ${inches.toFixed(1)}" (${cm.toFixed(1)} cm) from ${airtimeSec.toFixed(3)} s airtime`;
     }
   }
 
@@ -119,29 +120,26 @@ function initCoachDemo() {
   const responses = {
     limiters: {
       question: "What's limiting my vertical right now?",
-      lead: 'From your 28.4" analysis:',
+      lead: 'From your latest jump analysis:',
       bullets: [
-        'Knee bend reversal (78°) — speed up eccentric turnaround',
-        'Hip extension stalled at 166° (target 175°+)',
-        'Arm swing index 72/100 — drive wrists higher at takeoff',
+        'Quicker turnaround out of your countermovement (78°)',
+        'Drive through full hip extension at takeoff (166°)',
       ],
     },
     plyos: {
       question: 'How should I train plyos this week?',
-      lead: 'For your 28.4" → 35" power block:',
+      lead: 'For your current power block:',
       bullets: [
         'Box Jumps 4×5 + Depth Jumps 3×5 twice weekly when fresh',
-        'Pair with Trap Bar Deadlifts (4×5) for concentric force',
-        'Rest 2–3 min between sets for maximal jump intent',
+        'Pair with Trap Bar Deadlifts (4×5) for explosive strength',
       ],
     },
     penultimate: {
-      question: 'How do I fix my penultimate step?',
-      lead: 'Your running 2-foot plant measured 135°:',
+      question: 'How do I improve my approach?',
+      lead: 'From your latest running jump:',
       bullets: [
-        'Elongate your second-to-last stride & drop hips lower',
-        'Plant your block foot ahead of your hips to redirect upward',
-        'Run 4×4 Penultimate Approach Drills before jump days',
+        'Elongate your penultimate stride and stay low into the plant',
+        'Plant your block foot firmly to redirect speed upward',
       ],
     },
   };
@@ -170,48 +168,50 @@ function initCoachDemo() {
   });
 }
 
-function initTrialModal() {
-  const modal = document.getElementById('trial-modal');
+function initWaitlistForms() {
+  document.querySelectorAll('[data-waitlist-form]').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = form.querySelector('input[type="email"]');
+      const status =
+        form.parentElement?.querySelector('[data-waitlist-status]') ?? null;
+      const email = input ? input.value.trim() : '';
+      if (!email || !email.includes('@')) {
+        if (status) status.textContent = 'Please enter a valid email address.';
+        return;
+      }
+      if (status) {
+        status.textContent = `You're on the VertLab early access list (${email}). We'll email you on launch day.`;
+      }
+      form.reset();
+    });
+  });
+}
+
+function initContactModal() {
+  const modal = document.getElementById('contact-modal');
   const closeBtn = document.getElementById('modal-close-btn');
   const titleEl = document.getElementById('modal-title');
-  const form = document.getElementById('trial-form');
+  const form = document.getElementById('modal-contact-form');
   const statusEl = document.getElementById('modal-status');
 
-  function openModal(customTitle) {
-    if (!modal) return;
-    if (titleEl && customTitle) titleEl.textContent = customTitle;
-    if (statusEl) statusEl.textContent = '';
-    modal.classList.add('open');
-  }
-
-  function closeModal() {
-    modal?.classList.remove('open');
-  }
-
-  document.querySelectorAll('[data-open-trial]').forEach((trigger) => {
+  document.querySelectorAll('[data-open-modal]').forEach((trigger) => {
     trigger.addEventListener('click', (e) => {
       e.preventDefault();
-      const label = trigger.getAttribute('data-open-trial') || 'Start Your 3-Day Free Trial';
-      openModal(label);
+      if (titleEl) titleEl.textContent = trigger.getAttribute('data-open-modal') || 'Contact VertLab';
+      if (statusEl) statusEl.textContent = '';
+      modal?.classList.add('open');
     });
   });
 
-  closeBtn?.addEventListener('click', closeModal);
+  closeBtn?.addEventListener('click', () => modal?.classList.remove('open'));
   modal?.addEventListener('click', (e) => {
-    if (e.target === modal) closeModal();
+    if (e.target === modal) modal.classList.remove('open');
   });
 
   form?.addEventListener('submit', (e) => {
     e.preventDefault();
-    const emailInput = document.getElementById('trial-email');
-    const platformInput = document.getElementById('trial-platform');
-    const email = emailInput ? emailInput.value.trim() : '';
-    const platform = platformInput ? platformInput.value : 'iOS';
-    if (!email) return;
-
-    if (statusEl) {
-      statusEl.textContent = `You're in for VertLab ${platform} (${email}). Your 3-day free trial download link will arrive shortly.`;
-    }
+    if (statusEl) statusEl.textContent = 'Message received! The VertLab team will follow up soon.';
     form.reset();
   });
 }
