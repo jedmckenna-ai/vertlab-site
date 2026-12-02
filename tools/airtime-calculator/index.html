@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Vertical Jump Airtime Calculator (Flight Time &amp; Video FPS) | VertLab</title>
+  <meta name="description" content="Estimate vertical jump height from flight time in seconds or video frame count at 60, 120, or 240 FPS using the standard flight-time physics equation." />
+  <link rel="canonical" href="https://vertlab.app/tools/airtime-calculator/" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#dc2626" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VertLab" />
+  <meta property="og:title" content="Vertical Jump Airtime Calculator (Flight Time &amp; Video FPS) | VertLab" />
+  <meta property="og:description" content="Estimate vertical jump height from flight time in seconds or video frame count at 60, 120, or 240 FPS using the standard flight-time physics equation." />
+  <meta property="og:url" content="https://vertlab.app/tools/airtime-calculator/" />
+  <meta property="og:image" content="https://vertlab.app/assets/hero-athlete.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Vertical Jump Airtime Calculator (Flight Time &amp; Video FPS) | VertLab" />
+  <meta name="twitter:description" content="Estimate vertical jump height from flight time in seconds or video frame count at 60, 120, or 240 FPS using the standard flight-time physics equation." />
+  <link rel="icon" type="image/png" href="../../assets/vertlab-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800;1,900&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../../styles.css" />
+  <link rel="stylesheet" href="../../assets/blog.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "VertLab Airtime Calculator",
+  "url": "https://vertlab.app/tools/airtime-calculator/",
+  "applicationCategory": "SportsApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Estimate vertical jump height from flight time in seconds or video frame count at 60, 120, or 240 FPS using the standard flight-time physics equation."
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why does frame rate matter when measuring airtime on a phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At 60 FPS, each frame spans 16.7 milliseconds\u2014a single frame error on a 0.65 s jump shifts estimated height by roughly an inch. Recording at 120 or 240 FPS shrinks frame-step uncertainty dramatically."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I avoid inflating flight-time jump height?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Land naturally on the balls of your feet without pulling your knees up before contact, and verify takeoff (last frame on the floor) and landing (first contact frame) cleanly."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://vertlab.app/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tools",
+      "item": "https://vertlab.app/tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Airtime Calculator"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a href="../../" class="brand-link" aria-label="VertLab Home">
+        <img src="../../assets/vertlab-logo.png" alt="VertLab logo" width="52" height="52" />
+        <span>Vert<em>Lab</em></span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-menu" id="main-nav-links">
+          <li><a href="../../" class="nav-link">Home</a></li>
+          <li><a href="../../#how-it-works" class="nav-link">How It Works</a></li>
+          <li><a href="../../#features" class="nav-link">Features</a></li>
+          <li><a href="../../tools/" class="nav-link active">Tools</a></li>
+          <li><a href="../../blog/" class="nav-link">Blog</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-right">
+        <a href="../../#early-access" class="btn btn-primary">Get Early Access</a>
+      </div>
+
+      <button id="mobile-menu-toggle" class="mobile-menu-btn" aria-expanded="false" aria-controls="main-nav-links">
+        Menu
+      </button>
+    </div>
+  </header>
+  <main>
+<nav class="breadcrumbs" aria-label="Breadcrumb"><div class="wrap"><ol><li><a href="../../">Home</a></li><li><a href="../../tools/">Tools</a></li><li aria-current="page">Airtime Calculator</li></ol></div></nav>
+    <section class="hub-hero">
+      <div class="wrap">
+        <span class="kicker"><span class="slashes"><i></i><i></i></span>Physics Tool</span>
+        <h1 class="poster h1">Airtime Calculator</h1>
+        <p class="lead" style="max-width:680px;">Estimate vertical jump height from flight time in seconds or video frame count at 60, 120, or 240 FPS using the standard flight-time physics equation.</p>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="wrap">
+        <div class="calc-grid" id="tool-airtime">
+          <div class="calc-panel">
+            <div class="unit-toggle" role="group" aria-label="Input mode">
+              <button type="button" class="unit-btn active" data-air-mode="seconds">Flight Time (s)</button>
+              <button type="button" class="unit-btn" data-air-mode="frames">Video Frames + FPS</button>
+            </div>
+            <div id="air-sec-group">
+              <div class="field-group">
+                <label for="air-seconds">Flight Time / Airtime (seconds)</label>
+                <input type="number" step="0.01" id="air-seconds" class="calc-input" value="0.72" />
+                <span class="field-hint">Time elapsed from last toe-off frame to first landing contact frame.</span>
+              </div>
+            </div>
+            <div id="air-frame-group" style="display:none;">
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="air-frames">Frames Airborne</label>
+                  <input type="number" step="1" id="air-frames" class="calc-input" value="86" />
+                </div>
+                <div class="field-group">
+                  <label for="air-fps">Original Video FPS</label>
+                  <select id="air-fps" class="calc-select">
+                    <option value="60">60 FPS</option>
+                    <option value="120" selected>120 FPS</option>
+                    <option value="240">240 FPS</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="calc-result-panel" aria-live="polite">
+            <span class="result-kicker">Estimated Jump Height</span>
+            <div class="result-big" id="air-res-in">25.0"</div>
+            <p class="result-sub" id="air-res-cm">63.5 cm (0.635 m)</p>
+            <div class="result-metrics">
+              <div class="result-mini"><small>Measured Flight Time</small><strong id="air-res-time">0.720 s</strong></div>
+              <div class="result-mini"><small>Takeoff Velocity</small><strong id="air-res-vel">3.53 m/s</strong></div>
+            </div>
+            <div class="result-note" id="air-res-note"></div>
+          </div>
+        </div>
+
+        <div class="prose" style="max-width:840px;margin-top:16px;">
+          <h2>Formula &amp; Method</h2>
+          <p><code>Height (m) = (g × t²) / 8   where g = 9.80665 m/s²</code></p>
+          <h2>Important Limitations</h2>
+          <p>The flight-time equation assumes your centre of mass is at the exact same height at takeoff and landing. Tucking your knees or landing flat-footed compared to a plantarflexed toe-off artificially inflates airtime and overestimates jump height.</p>
+
+          <h2>Frequently Asked Questions</h2>
+          <div class="faq-list"><details class="faq-item"><summary>Why does frame rate matter when measuring airtime on a phone?</summary><p>At 60 FPS, each frame spans 16.7 milliseconds—a single frame error on a 0.65 s jump shifts estimated height by roughly an inch. Recording at 120 or 240 FPS shrinks frame-step uncertainty dramatically.</p></details><details class="faq-item"><summary>How can I avoid inflating flight-time jump height?</summary><p>Land naturally on the balls of your feet without pulling your knees up before contact, and verify takeoff (last frame on the floor) and landing (first contact frame) cleanly.</p></details></div>
+        </div>
+
+        <div class="article-cta" style="margin-top:44px;">
+          <div>
+            <span class="kicker" style="color:#fff;"><span class="slashes white"><i></i><i></i></span>Measure. Train. Elevate.</span>
+            <h3>Measure your jump automatically with VertLab.</h3>
+            <p>Turn your phone into a personal vertical jump coach—measure your vertical, analyze technique, and get personalized training.</p>
+          </div>
+          <a href="../../#early-access" class="btn btn-white">Join Early Access →</a>
+        </div>
+
+        <section style="margin-top:52px;">
+          <span class="kicker"><span class="slashes"><i></i><i></i></span>Related Reading</span>
+          <h2 class="poster h3" style="margin:8px 0 20px;">Guides Behind This Calculator</h2>
+          <div class="article-grid"><a href="../../blog/vertical-jump-measurement/measure-vertical-jump-with-phone/" class="article-card">
+              <div>
+                <span class="card-badge">Measurement</span>
+                <h3>How to Measure Your Vertical Jump With Your Phone</h3>
+                <p>Step-by-step guide to filming a vertical jump on your smartphone, capturing accurate takeoff and landing frames, calculating height from airtime, and avoiding common errors.</p>
+              </div>
+              <div class="card-foot"><span>6 min read</span><span class="read-more">Read guide →</span></div>
+            </a><a href="../../blog/vertical-jump-measurement/how-to-measure-vertical-jump/" class="article-card">
+              <div>
+                <span class="card-badge">Measurement</span>
+                <h3>How to Measure Your Vertical Jump Accurately</h3>
+                <p>Compare wall jump-and-reach tests, contact jump mats, force plates, and smartphone video measurement—plus how to standardize testing for reliable progress.</p>
+              </div>
+              <div class="card-foot"><span>5 min read</span><span class="read-more">Read guide →</span></div>
+            </a><a href="../../blog/jump-biomechanics/science-of-vertical-jumping/" class="article-card">
+              <div>
+                <span class="card-badge">Biomechanics</span>
+                <h3>The Science of Vertical Jumping: A Complete Biomechanics Guide</h3>
+                <p>Understand the physics and biomechanics behind every vertical jump—force, net impulse, takeoff velocity, countermovement phases, tendon elasticity, muscle coordination, and video analysis limits.</p>
+              </div>
+              <div class="card-foot"><span>7 min read</span><span class="read-more">Read guide →</span></div>
+            </a></div>
+        </section>
+
+        <section style="margin-top:46px;">
+          <span class="kicker"><span class="slashes"><i></i><i></i></span>More Free Tools</span>
+          <div class="pillar-pills"><a href="../../tools/vertical-jump-calculator/" class="pillar-pill">Vertical Jump Calculator</a><a href="../../tools/dunk-calculator/" class="pillar-pill">Dunk Calculator</a><a href="../../tools/airtime-calculator/" class="pillar-pill active">Airtime Calculator</a><a href="../../tools/vertical-jump-percentile-calculator/" class="pillar-pill">Vertical Jump Percentile Calculator</a><a href="../../tools/standing-reach-calculator/" class="pillar-pill">Standing Reach Calculator</a><a href="../../tools/vertical-jump-program-generator/" class="pillar-pill">Vertical Jump Program Generator</a><a href="../../tools/jump-power-calculator/" class="pillar-pill">Jump Power Calculator</a></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap">
+      <a class="brand-link" href="../../" style="font-size: 24px;">
+        <img src="../../assets/vertlab-logo.png" alt="VertLab logo" style="width: 38px; height: 38px;" />
+        <span>Vert<em>Lab</em></span>
+      </a>
+      <nav aria-label="Footer">
+        <a href="../../">Home</a>
+        <a href="../../#how-it-works">How It Works</a>
+        <a href="../../#features">Features</a>
+        <a href="../../tools/">Calculators</a>
+        <a href="../../blog/">Blog</a>
+        <a href="../../blog/vertical-jump-training/">Training</a>
+        <a href="../../blog/vertical-jump-measurement/">Measurement</a>
+        <a href="../../blog/dunking/">Dunking</a>
+      </nav>
+      <small>© 2026 VertLab. All rights reserved.</small>
+    </div>
+  </footer>
+  <script src="../../script.js" defer></script>
+  <script src="../../assets/tools.js" defer></script>
+</body>
+</html>

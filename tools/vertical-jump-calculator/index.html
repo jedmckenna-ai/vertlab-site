@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Vertical Jump Calculator (Standing Reach &amp; Max Touch) | VertLab</title>
+  <meta name="description" content="Calculate your exact vertical jump height in inches and centimetres from standing reach and maximum jump touch height, plus estimated airtime and rim gap." />
+  <link rel="canonical" href="https://vertlab.app/tools/vertical-jump-calculator/" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#dc2626" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VertLab" />
+  <meta property="og:title" content="Vertical Jump Calculator (Standing Reach &amp; Max Touch) | VertLab" />
+  <meta property="og:description" content="Calculate your exact vertical jump height in inches and centimetres from standing reach and maximum jump touch height, plus estimated airtime and rim gap." />
+  <meta property="og:url" content="https://vertlab.app/tools/vertical-jump-calculator/" />
+  <meta property="og:image" content="https://vertlab.app/assets/hero-athlete.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Vertical Jump Calculator (Standing Reach &amp; Max Touch) | VertLab" />
+  <meta name="twitter:description" content="Calculate your exact vertical jump height in inches and centimetres from standing reach and maximum jump touch height, plus estimated airtime and rim gap." />
+  <link rel="icon" type="image/png" href="../../assets/vertlab-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800;1,900&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../../styles.css" />
+  <link rel="stylesheet" href="../../assets/blog.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "VertLab Vertical Jump Calculator",
+  "url": "https://vertlab.app/tools/vertical-jump-calculator/",
+  "applicationCategory": "SportsApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Calculate your exact vertical jump height in inches and centimetres from standing reach and maximum jump touch height, plus estimated airtime and rim gap."
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Should I measure standing reach with one hand or two hands?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use one hand if you are testing a one-hand jump-and-reach or evaluating dunking reach, and keep the exact same hand and shoulder posture on every retest."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my wall test differ from a flight-time jump mat or phone test?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Wall tests measure fingertip displacement (which includes overhead reach), while flight-time tests estimate centre-of-mass rise from airtime. Track progress within the same protocol."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://vertlab.app/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tools",
+      "item": "https://vertlab.app/tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Vertical Jump Calculator"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a href="../../" class="brand-link" aria-label="VertLab Home">
+        <img src="../../assets/vertlab-logo.png" alt="VertLab logo" width="52" height="52" />
+        <span>Vert<em>Lab</em></span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-menu" id="main-nav-links">
+          <li><a href="../../" class="nav-link">Home</a></li>
+          <li><a href="../../#how-it-works" class="nav-link">How It Works</a></li>
+          <li><a href="../../#features" class="nav-link">Features</a></li>
+          <li><a href="../../tools/" class="nav-link active">Tools</a></li>
+          <li><a href="../../blog/" class="nav-link">Blog</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-right">
+        <a href="../../#early-access" class="btn btn-primary">Get Early Access</a>
+      </div>
+
+      <button id="mobile-menu-toggle" class="mobile-menu-btn" aria-expanded="false" aria-controls="main-nav-links">
+        Menu
+      </button>
+    </div>
+  </header>
+  <main>
+<nav class="breadcrumbs" aria-label="Breadcrumb"><div class="wrap"><ol><li><a href="../../">Home</a></li><li><a href="../../tools/">Tools</a></li><li aria-current="page">Vertical Jump Calculator</li></ol></div></nav>
+    <section class="hub-hero">
+      <div class="wrap">
+        <span class="kicker"><span class="slashes"><i></i><i></i></span>Measurement Tool</span>
+        <h1 class="poster h1">Vertical Jump Calculator</h1>
+        <p class="lead" style="max-width:680px;">Calculate your exact vertical jump height in inches and centimetres from standing reach and maximum jump touch height, plus estimated airtime and rim gap.</p>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="wrap">
+        <div class="calc-grid" id="tool-vertical-jump">
+          <div class="calc-panel">
+            <div class="unit-toggle" role="group" aria-label="Measurement units">
+              <button type="button" class="unit-btn active" data-unit="imperial">Inches</button>
+              <button type="button" class="unit-btn" data-unit="metric">Centimetres</button>
+            </div>
+            <div class="field-group">
+              <label for="vj-reach" id="vj-reach-label">Standing Reach (inches)</label>
+              <input type="number" step="0.1" id="vj-reach" class="calc-input" value="94" />
+              <span class="field-hint">Heels flat on the floor, dominant arm extended comfortably straight up.</span>
+            </div>
+            <div class="field-group">
+              <label for="vj-touch" id="vj-touch-label">Max Jump Touch (inches)</label>
+              <input type="number" step="0.1" id="vj-touch" class="calc-input" value="120" />
+              <span class="field-hint">Highest valid mark touched with the same hand during your jump.</span>
+            </div>
+          </div>
+          <div class="calc-result-panel" aria-live="polite">
+            <span class="result-kicker">Your Vertical Jump</span>
+            <div class="result-big" id="vj-res-main">26.0"</div>
+            <p class="result-sub" id="vj-res-sub">66.0 cm (0.66 m)</p>
+            <div class="result-metrics">
+              <div class="result-mini"><small>Equivalent Airtime</small><strong id="vj-res-airtime">0.73 s</strong></div>
+              <div class="result-mini"><small>Est. Takeoff Velocity</small><strong id="vj-res-vel">3.60 m/s</strong></div>
+            </div>
+            <div class="result-note" id="vj-res-note"></div>
+          </div>
+        </div>
+
+        <div class="prose" style="max-width:840px;margin-top:16px;">
+          <h2>Formula &amp; Method</h2>
+          <p><code>Vertical Jump = Max Jump Touch − Standing Reach</code></p>
+          <h2>Important Limitations</h2>
+          <p>Jump-and-reach measurements include shoulder elevation and overhead reach skill alongside lower-body power. Keep standing reach posture strict (heels flat, natural reach without shrugging unevenly) so repeated tests remain comparable.</p>
+
+          <h2>Frequently Asked Questions</h2>
+          <div class="faq-list"><details class="faq-item"><summary>Should I measure standing reach with one hand or two hands?</summary><p>Use one hand if you are testing a one-hand jump-and-reach or evaluating dunking reach, and keep the exact same hand and shoulder posture on every retest.</p></details><details class="faq-item"><summary>Why does my wall test differ from a flight-time jump mat or phone test?</summary><p>Wall tests measure fingertip displacement (which includes overhead reach), while flight-time tests estimate centre-of-mass rise from airtime. Track progress within the same protocol.</p></details></div>
+        </div>
+
+        <div class="article-cta" style="margin-top:44px;">
+          <div>
+            <span class="kicker" style="color:#fff;"><span class="slashes white"><i></i><i></i></span>Measure. Train. Elevate.</span>
+            <h3>Measure your jump automatically with VertLab.</h3>
+            <p>Turn your phone into a personal vertical jump coach—measure your vertical, analyze technique, and get personalized training.</p>
+          </div>
+          <a href="../../#early-access" class="btn btn-white">Join Early Access →</a>
+        </div>
+
+        <section style="margin-top:52px;">
+          <span class="kicker"><span class="slashes"><i></i><i></i></span>Related Reading</span>
+          <h2 class="poster h3" style="margin:8px 0 20px;">Guides Behind This Calculator</h2>
+          <div class="article-grid"><a href="../../blog/vertical-jump-measurement/how-to-measure-vertical-jump/" class="article-card">
+              <div>
+                <span class="card-badge">Measurement</span>
+                <h3>How to Measure Your Vertical Jump Accurately</h3>
+                <p>Compare wall jump-and-reach tests, contact jump mats, force plates, and smartphone video measurement—plus how to standardize testing for reliable progress.</p>
+              </div>
+              <div class="card-foot"><span>5 min read</span><span class="read-more">Read guide →</span></div>
+            </a><a href="../../blog/vertical-jump-measurement/what-is-a-good-vertical-jump/" class="article-card">
+              <div>
+                <span class="card-badge">Measurement</span>
+                <h3>What Is a Good Vertical Jump? Benchmarks by Age and Gender</h3>
+                <p>Learn how to interpret your vertical jump accurately across age groups, sex, sports, and testing protocols—without falling for misleading online charts.</p>
+              </div>
+              <div class="card-foot"><span>6 min read</span><span class="read-more">Read guide →</span></div>
+            </a><a href="../../blog/dunking/how-high-to-jump-to-dunk/" class="article-card">
+              <div>
+                <span class="card-badge">Dunking</span>
+                <h3>How High Do You Need to Jump to Dunk?</h3>
+                <p>Calculate the exact vertical jump required to dunk a basketball based on your standing reach, rim height, hand size, and ball clearance—with worked examples.</p>
+              </div>
+              <div class="card-foot"><span>5 min read</span><span class="read-more">Read guide →</span></div>
+            </a></div>
+        </section>
+
+        <section style="margin-top:46px;">
+          <span class="kicker"><span class="slashes"><i></i><i></i></span>More Free Tools</span>
+          <div class="pillar-pills"><a href="../../tools/vertical-jump-calculator/" class="pillar-pill active">Vertical Jump Calculator</a><a href="../../tools/dunk-calculator/" class="pillar-pill">Dunk Calculator</a><a href="../../tools/airtime-calculator/" class="pillar-pill">Airtime Calculator</a><a href="../../tools/vertical-jump-percentile-calculator/" class="pillar-pill">Vertical Jump Percentile Calculator</a><a href="../../tools/standing-reach-calculator/" class="pillar-pill">Standing Reach Calculator</a><a href="../../tools/vertical-jump-program-generator/" class="pillar-pill">Vertical Jump Program Generator</a><a href="../../tools/jump-power-calculator/" class="pillar-pill">Jump Power Calculator</a></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap">
+      <a class="brand-link" href="../../" style="font-size: 24px;">
+        <img src="../../assets/vertlab-logo.png" alt="VertLab logo" style="width: 38px; height: 38px;" />
+        <span>Vert<em>Lab</em></span>
+      </a>
+      <nav aria-label="Footer">
+        <a href="../../">Home</a>
+        <a href="../../#how-it-works">How It Works</a>
+        <a href="../../#features">Features</a>
+        <a href="../../tools/">Calculators</a>
+        <a href="../../blog/">Blog</a>
+        <a href="../../blog/vertical-jump-training/">Training</a>
+        <a href="../../blog/vertical-jump-measurement/">Measurement</a>
+        <a href="../../blog/dunking/">Dunking</a>
+      </nav>
+      <small>© 2026 VertLab. All rights reserved.</small>
+    </div>
+  </footer>
+  <script src="../../script.js" defer></script>
+  <script src="../../assets/tools.js" defer></script>
+</body>
+</html>

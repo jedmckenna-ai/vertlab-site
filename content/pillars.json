@@ -1,0 +1,67 @@
+[
+  {
+    "id": "vertical-jump-training",
+    "name": "Vertical Jump Training",
+    "shortName": "Training",
+    "seoTitle": "Vertical Jump Training Guides & Programs | VertLab",
+    "description": "Evidence-based vertical jump training guides, exercise tutorials, and structured 12-week strength and plyometric programs to help you jump higher.",
+    "intro": "Adding inches to your vertical jump takes a smart blend of lower-body strength, explosive plyometrics, takeoff mechanics, and recovery. Explore our training guides to build a program that fits your body and sport.",
+    "cornerstoneSlug": "how-to-increase-vertical-jump",
+    "ctaHeadline": "Train for your highest vertical.",
+    "ctaCopy": "VertLab turns your jump measurements and movement profile into a personalized strength and plyometric training plan.",
+    "ctaButton": "Join Early Access",
+    "featuredTools": ["vertical-jump-program-generator", "vertical-jump-calculator"]
+  },
+  {
+    "id": "vertical-jump-measurement",
+    "name": "Vertical Jump Measurement",
+    "shortName": "Measurement",
+    "seoTitle": "Vertical Jump Measurement Guides & Benchmarks | VertLab",
+    "description": "Learn how to measure your vertical jump accurately with wall tests, mats, force plates, or your phone—and how to interpret benchmarks honestly.",
+    "intro": "Reliable training starts with reliable measurement. Learn how different vertical jump tests work, why results vary across devices, and how to standardize testing so every inch of progress is real.",
+    "cornerstoneSlug": "how-to-measure-vertical-jump",
+    "ctaHeadline": "Know how high you jump.",
+    "ctaCopy": "VertLab turns your phone into a consistent vertical jump testing tool with automatic motion tracking and frame-by-frame control.",
+    "ctaButton": "Join Early Access",
+    "featuredTools": ["vertical-jump-calculator", "airtime-calculator", "vertical-jump-percentile-calculator"]
+  },
+  {
+    "id": "dunking",
+    "name": "Dunking",
+    "shortName": "Dunking",
+    "seoTitle": "How to Dunk a Basketball: Guides, Reach & Takeoff | VertLab",
+    "description": "Practical guides to dunking a basketball: calculate your required vertical jump from standing reach, compare one-foot vs. two-foot takeoffs, and progress safely.",
+    "intro": "Dunking combines standing reach, approach speed, ball control, and explosive takeoff mechanics. Use our guides and dunk calculator to map the exact gap to the rim and train toward your first dunk.",
+    "cornerstoneSlug": "how-to-dunk-a-basketball",
+    "ctaHeadline": "Track every inch toward the rim.",
+    "ctaCopy": "Measure standing and running verticals on your phone, spot approach limiters, and track your dunk progression with VertLab.",
+    "ctaButton": "Join Early Access",
+    "featuredTools": ["dunk-calculator", "standing-reach-calculator"]
+  },
+  {
+    "id": "jump-biomechanics",
+    "name": "Jump Biomechanics",
+    "shortName": "Biomechanics",
+    "seoTitle": "Vertical Jump Biomechanics & Technique Science | VertLab",
+    "description": "Understand vertical jump physics, impulse, stretch-shortening mechanics, arm swing, hip extension, and the penultimate step to jump higher with better technique.",
+    "intro": "Strength builds your ceiling, while biomechanics determines how much of it reaches the floor. Explore the physics of impulse, countermovement mechanics, and approach rhythm.",
+    "cornerstoneSlug": "science-of-vertical-jumping",
+    "ctaHeadline": "Discover what's holding you back.",
+    "ctaCopy": "VertLab analyzes arm swing, knee bend, hip extension, penultimate step, takeoff, and landing mechanics directly from your jump video.",
+    "ctaButton": "Join Early Access",
+    "featuredTools": ["airtime-calculator", "jump-power-calculator"]
+  },
+  {
+    "id": "athletic-performance",
+    "name": "Athletic Performance",
+    "shortName": "Performance",
+    "seoTitle": "Explosive Athletic Power & Jump Performance | VertLab",
+    "description": "Develop explosive athletic power, convert gym strength into higher jumps, manage fatigue, and break through vertical jump plateaus.",
+    "intro": "Jumping high is an expression of explosive athletic power—combining relative strength, movement velocity, neuromuscular coordination, and smart fatigue management.",
+    "cornerstoneSlug": "explosive-athletic-power",
+    "ctaHeadline": "Your personal vertical jump coach.",
+    "ctaCopy": "Track jump trends, diagnose plateaus, and get coaching grounded in your full training and performance history with VertLab.",
+    "ctaButton": "Join Early Access",
+    "featuredTools": ["jump-power-calculator", "vertical-jump-program-generator"]
+  }
+]

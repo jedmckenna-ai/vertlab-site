@@ -1,0 +1,177 @@
+[
+  {
+    "slug": "vertical-jump-calculator",
+    "name": "Vertical Jump Calculator",
+    "badge": "Measurement Tool",
+    "seoTitle": "Vertical Jump Calculator (Standing Reach & Max Touch) | VertLab",
+    "description": "Calculate your exact vertical jump height in inches and centimetres from standing reach and maximum jump touch height, plus estimated airtime and rim gap.",
+    "shortDesc": "Calculate jump height from standing reach and maximum touch height in inches or cm.",
+    "formula": "Vertical Jump = Max Jump Touch − Standing Reach",
+    "relatedArticles": [
+      "/blog/vertical-jump-measurement/how-to-measure-vertical-jump/",
+      "/blog/vertical-jump-measurement/what-is-a-good-vertical-jump/",
+      "/blog/dunking/how-high-to-jump-to-dunk/"
+    ],
+    "limitations": "Jump-and-reach measurements include shoulder elevation and overhead reach skill alongside lower-body power. Keep standing reach posture strict (heels flat, natural reach without shrugging unevenly) so repeated tests remain comparable.",
+    "faqs": [
+      {
+        "q": "Should I measure standing reach with one hand or two hands?",
+        "a": "Use one hand if you are testing a one-hand jump-and-reach or evaluating dunking reach, and keep the exact same hand and shoulder posture on every retest."
+      },
+      {
+        "q": "Why does my wall test differ from a flight-time jump mat or phone test?",
+        "a": "Wall tests measure fingertip displacement (which includes overhead reach), while flight-time tests estimate centre-of-mass rise from airtime. Track progress within the same protocol."
+      }
+    ]
+  },
+  {
+    "slug": "dunk-calculator",
+    "name": "Dunk Calculator",
+    "badge": "Dunking Tool",
+    "seoTitle": "Dunk Calculator: How High Do You Need to Jump to Dunk? | VertLab",
+    "description": "Calculate the vertical jump required to dunk a basketball based on your standing reach, rim height, and ball clearance, and see how many inches you need to add.",
+    "shortDesc": "Calculate the vertical jump needed to dunk based on standing reach, rim height, and ball clearance.",
+    "formula": "Required Vertical = Rim Height + Ball Clearance − Standing Reach",
+    "relatedArticles": [
+      "/blog/dunking/how-high-to-jump-to-dunk/",
+      "/blog/dunking/how-to-dunk-a-basketball/",
+      "/blog/dunking/one-foot-vs-two-foot-jumping/"
+    ],
+    "limitations": "Six inches of clearance above a 120-inch rim is a practical planning assumption, not a rigid rule. Hand size (ability to palm the ball), one-hand vs. two-hand finishes, and ball control can raise or lower the clearance you actually need.",
+    "faqs": [
+      {
+        "q": "How many inches above the rim do you need to dunk?",
+        "a": "Most athletes need roughly 5 to 7 inches above the 10-foot (120-inch) rim to dunk a regulation men's basketball reliably, though athletes who can easily palm the ball may need slightly less."
+      },
+      {
+        "q": "Should I enter my standing or running vertical?",
+        "a": "Enter your running approach vertical if you plan to dunk off a run-up, since approach speed typically adds several inches over a standing jump."
+      }
+    ]
+  },
+  {
+    "slug": "airtime-calculator",
+    "name": "Airtime Calculator",
+    "badge": "Physics Tool",
+    "seoTitle": "Vertical Jump Airtime Calculator (Flight Time & Video FPS) | VertLab",
+    "description": "Estimate vertical jump height from flight time in seconds or video frame count at 60, 120, or 240 FPS using the standard flight-time physics equation.",
+    "shortDesc": "Estimate vertical jump height from airtime in seconds or slow-motion video frames.",
+    "formula": "Height (m) = (g × t²) / 8   where g = 9.80665 m/s²",
+    "relatedArticles": [
+      "/blog/vertical-jump-measurement/measure-vertical-jump-with-phone/",
+      "/blog/vertical-jump-measurement/how-to-measure-vertical-jump/",
+      "/blog/jump-biomechanics/science-of-vertical-jumping/"
+    ],
+    "limitations": "The flight-time equation assumes your centre of mass is at the exact same height at takeoff and landing. Tucking your knees or landing flat-footed compared to a plantarflexed toe-off artificially inflates airtime and overestimates jump height.",
+    "faqs": [
+      {
+        "q": "Why does frame rate matter when measuring airtime on a phone?",
+        "a": "At 60 FPS, each frame spans 16.7 milliseconds—a single frame error on a 0.65 s jump shifts estimated height by roughly an inch. Recording at 120 or 240 FPS shrinks frame-step uncertainty dramatically."
+      },
+      {
+        "q": "How can I avoid inflating flight-time jump height?",
+        "a": "Land naturally on the balls of your feet without pulling your knees up before contact, and verify takeoff (last frame on the floor) and landing (first contact frame) cleanly."
+      }
+    ]
+  },
+  {
+    "slug": "vertical-jump-percentile-calculator",
+    "name": "Vertical Jump Percentile Calculator",
+    "badge": "Benchmark Tool",
+    "seoTitle": "Vertical Jump Percentile Calculator & Athletic Benchmarks | VertLab",
+    "description": "Compare your vertical jump against transparent population-specific reference groups by sex and athletic level, with clear testing protocol context.",
+    "shortDesc": "Compare your vertical jump against population-specific athletic reference cohorts.",
+    "formula": "z = (Your Jump − Cohort Mean) / Cohort Standard Deviation",
+    "relatedArticles": [
+      "/blog/vertical-jump-measurement/what-is-a-good-vertical-jump/",
+      "/blog/vertical-jump-measurement/how-to-measure-vertical-jump/",
+      "/blog/vertical-jump-training/how-to-increase-vertical-jump/"
+    ],
+    "limitations": "No single normative dataset applies to every age, sex, sport, and measurement device. Percentiles here are illustrative estimates for standardized standing countermovement jumps within each reference cohort—not universal ratings.",
+    "faqs": [
+      {
+        "q": "Why do vertical jump averages vary so much online?",
+        "a": "Many charts mix standing no-arm-swing force-plate jumps with running jump-and-reach tests, or mix general-population samples with recruited college athletes."
+      },
+      {
+        "q": "Is a percentile or personal trend more useful for training?",
+        "a": "Tracking your own repeated standardized tests every 2–4 weeks is far more actionable than comparing against an approximate population average."
+      }
+    ]
+  },
+  {
+    "slug": "standing-reach-calculator",
+    "name": "Standing Reach Calculator",
+    "badge": "Anthropometric Tool",
+    "seoTitle": "Standing Reach Calculator (Height & Wingspan Estimator) | VertLab",
+    "description": "Estimate your standing reach from height and optional wingspan with an honest uncertainty range, plus step-by-step instructions for measuring exact reach on a wall.",
+    "shortDesc": "Estimate standing reach from height and wingspan, with uncertainty range and wall-test guide.",
+    "formula": "Estimated Standing Reach ≈ 1.315 × Height + 0.45 × (Wingspan − Height)",
+    "relatedArticles": [
+      "/blog/dunking/how-high-to-jump-to-dunk/",
+      "/blog/dunking/how-to-dunk-a-basketball/",
+      "/blog/vertical-jump-measurement/how-to-measure-vertical-jump/"
+    ],
+    "limitations": "Arm length, shoulder width, and thoracic mobility vary considerably between athletes of identical height. Treat this estimate (±1.8 to ±2.5 inches) as a temporary starting point and verify directly against a wall with a tape measure.",
+    "faqs": [
+      {
+        "q": "How do I measure my true standing reach accurately?",
+        "a": "Stand flat-footed in your athletic shoes beside a wall, reach your dominant arm straight up with heels firmly on the floor, mark your highest fingertip with tape or chalk, and measure from the floor."
+      },
+      {
+        "q": "Why does standing reach matter more than height for dunking?",
+        "a": "Two 6'0\" athletes can easily differ by 4+ inches in standing reach due to wingspan and shoulder proportions—meaning one needs 4 inches less vertical jump to reach the exact same rim height."
+      }
+    ]
+  },
+  {
+    "slug": "vertical-jump-program-generator",
+    "name": "Vertical Jump Program Generator",
+    "badge": "Training Tool",
+    "seoTitle": "Free Vertical Jump Program Generator (Strength & Plyometrics) | VertLab",
+    "description": "Generate a balanced weekly vertical jump workout plan customized for your experience level, equipment access, training days, and jump goals.",
+    "shortDesc": "Generate a structured weekly strength and plyometric plan based on your goals and equipment.",
+    "formula": "Explosive Jumps (Fresh) → Primary Compound Strength → Unilateral / Posterior Chain → Ankle Stiffness",
+    "relatedArticles": [
+      "/blog/vertical-jump-training/12-week-vertical-jump-program/",
+      "/blog/vertical-jump-training/best-vertical-jump-exercises/",
+      "/blog/vertical-jump-training/how-to-increase-vertical-jump/"
+    ],
+    "limitations": "This generator produces a general starting template for healthy athletes. It cannot assess injury history, movement restrictions, or in-season sport fatigue. Stop and consult a qualified professional if joint pain develops.",
+    "faqs": [
+      {
+        "q": "Why are jump exercises placed before squats and deadlifts?",
+        "a": "Maximal jumps and plyometrics require a fresh nervous system for high movement speed and crisp landings. Fatiguing lifts belong after explosive jump work."
+      },
+      {
+        "q": "How should I adjust the plan during basketball or volleyball season?",
+        "a": "Count games and practices as jump volume. Drop optional third sessions or cut extra plyometric sets whenever your legs feel heavy or jump height dips."
+      }
+    ]
+  },
+  {
+    "slug": "jump-power-calculator",
+    "name": "Jump Power Calculator",
+    "badge": "Biomechanics Tool",
+    "seoTitle": "Vertical Jump Power Calculator (Sayers & Harman Equations) | VertLab",
+    "description": "Estimate peak and average lower-body jump power in Watts and W/kg using the peer-reviewed Sayers (1999) and Harman (1991) vertical jump equations.",
+    "shortDesc": "Estimate peak and relative jump power (Watts & W/kg) using validated Sayers and Harman equations.",
+    "formula": "Sayers Peak Power (W) = 60.7 × Height (cm) + 45.3 × Body Mass (kg) − 2055",
+    "relatedArticles": [
+      "/blog/jump-biomechanics/science-of-vertical-jumping/",
+      "/blog/athletic-performance/explosive-athletic-power/",
+      "/blog/athletic-performance/strong-but-cant-jump-high/"
+    ],
+    "limitations": "Regression equations like Sayers et al. (1999) and Harman et al. (1991) estimate mechanical power from jump height and body mass; they do not directly measure instantaneous force-velocity output like a laboratory force plate (Tessier et al., 2013 / PMC3827754).",
+    "faqs": [
+      {
+        "q": "Which jump power equation is generally preferred?",
+        "a": "Sayers et al. (1999) cross-validated peak power equations in Medicine & Science in Sports & Exercise and found their equation more accurate across both men and women than earlier Harman and Lewis formulas."
+      },
+      {
+        "q": "Why does relative power (W/kg) matter for jumping?",
+        "a": "Heavier athletes often produce higher absolute Watts simply because they accelerate more mass, whereas vertical jump height depends closely on force and power relative to body mass."
+      }
+    ]
+  }
+]
