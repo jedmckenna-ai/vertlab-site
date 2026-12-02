@@ -24,8 +24,8 @@
     href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800;1,900&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="../styles.css" />
-  <link rel="stylesheet" href="../assets/blog.css" />
+  <link rel="stylesheet" href="../styles.css?v=3" />
+  <link rel="stylesheet" href="../assets/blog.css?v=3" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -50,27 +50,98 @@
   <header class="site-header">
     <div class="wrap nav-inner">
       <a href="../" class="brand-link" aria-label="VertLab Home">
-        <img src="../assets/vertlab-logo.png" alt="VertLab logo" width="52" height="52" />
+        <img src="../assets/vertlab-logo.png" alt="VertLab logo" width="48" height="48" />
         <span>Vert<em>Lab</em></span>
       </a>
 
       <nav aria-label="Primary Navigation">
-        <ul class="nav-menu" id="main-nav-links">
-          <li><a href="../" class="nav-link">Home</a></li>
-          <li><a href="../#how-it-works" class="nav-link">How It Works</a></li>
-          <li><a href="../#features" class="nav-link">Features</a></li>
-          <li><a href="../tools/" class="nav-link active">Tools</a></li>
-          <li><a href="../blog/" class="nav-link">Blog</a></li>
+        <ul class="nav-menu">
+          <li class="nav-item"><a href="../" class="nav-link">Home</a></li>
+          <li class="nav-item"><a href="../#how-it-works" class="nav-link">How It Works</a></li>
+          <li class="nav-item"><a href="../#features" class="nav-link">Features</a></li>
+          <li class="nav-item has-mega">
+            <a href="../blog/" class="nav-link" aria-haspopup="true">
+              Blog
+              <svg class="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <div class="mega-menu" role="region" aria-label="Blog Pillars">
+              <div class="mega-grid">
+                <div class="mega-col">
+                  <a href="../blog/vertical-jump-training/" class="mega-heading">Jump Training</a>
+                  <ul class="mega-links">
+                    <li><a href="../blog/vertical-jump-training/how-to-increase-vertical-jump/"><span class="mega-link-title">How to Increase Your Vertical</span><span class="mega-link-sub">Complete training blueprint</span></a></li>
+                    <li><a href="../blog/vertical-jump-training/best-vertical-jump-exercises/"><span class="mega-link-title">10 Best Jump Exercises</span><span class="mega-link-sub">Sets, reps &amp; progression</span></a></li>
+                    <li><a href="../blog/vertical-jump-training/12-week-vertical-jump-program/"><span class="mega-link-title">12-Week Jump Program</span><span class="mega-link-sub">Weekly strength &amp; plyos</span></a></li>
+                  </ul>
+                </div>
+                <div class="mega-col">
+                  <a href="../blog/vertical-jump-measurement/" class="mega-heading">Measurement</a>
+                  <ul class="mega-links">
+                    <li><a href="../blog/vertical-jump-measurement/how-to-measure-vertical-jump/"><span class="mega-link-title">Measure Accurately</span><span class="mega-link-sub">Wall, mat, force plate &amp; phone</span></a></li>
+                    <li><a href="../blog/vertical-jump-measurement/what-is-a-good-vertical-jump/"><span class="mega-link-title">Good Vertical Benchmarks</span><span class="mega-link-sub">By age, gender &amp; protocol</span></a></li>
+                    <li><a href="../blog/vertical-jump-measurement/measure-vertical-jump-with-phone/"><span class="mega-link-title">Measure With Your Phone</span><span class="mega-link-sub">120–240 FPS flight-time guide</span></a></li>
+                  </ul>
+                </div>
+                <div class="mega-col">
+                  <a href="../blog/dunking/" class="mega-heading">Dunking</a>
+                  <ul class="mega-links">
+                    <li><a href="../blog/dunking/how-to-dunk-a-basketball/"><span class="mega-link-title">How to Dunk a Basketball</span><span class="mega-link-sub">Reach, approach &amp; drills</span></a></li>
+                    <li><a href="../blog/dunking/how-high-to-jump-to-dunk/"><span class="mega-link-title">Height Needed to Dunk</span><span class="mega-link-sub">Standing reach &amp; clearance math</span></a></li>
+                    <li><a href="../blog/dunking/one-foot-vs-two-foot-jumping/"><span class="mega-link-title">One-Foot vs. Two-Foot</span><span class="mega-link-sub">Pick &amp; train your best takeoff</span></a></li>
+                  </ul>
+                </div>
+                <div class="mega-col">
+                  <a href="../blog/jump-biomechanics/" class="mega-heading">Biomechanics</a>
+                  <ul class="mega-links">
+                    <li><a href="../blog/jump-biomechanics/science-of-vertical-jumping/"><span class="mega-link-title">Science of Vertical Jumping</span><span class="mega-link-sub">Impulse, SSC &amp; takeoff velocity</span></a></li>
+                    <li><a href="../blog/jump-biomechanics/improve-vertical-jump-technique/"><span class="mega-link-title">Improve Jump Technique</span><span class="mega-link-sub">Arm swing, depth &amp; extension</span></a></li>
+                    <li><a href="../blog/jump-biomechanics/penultimate-step/"><span class="mega-link-title">The Penultimate Step</span><span class="mega-link-sub">Momentum conversion drills</span></a></li>
+                  </ul>
+                </div>
+                <div class="mega-col">
+                  <a href="../blog/athletic-performance/" class="mega-heading">Performance</a>
+                  <ul class="mega-links">
+                    <li><a href="../blog/athletic-performance/explosive-athletic-power/"><span class="mega-link-title">Explosive Athletic Power</span><span class="mega-link-sub">Strength, speed &amp; RFD</span></a></li>
+                    <li><a href="../blog/athletic-performance/strong-but-cant-jump-high/"><span class="mega-link-title">Strong but Can't Jump?</span><span class="mega-link-sub">Fix strength-to-jump transfer</span></a></li>
+                    <li><a href="../blog/athletic-performance/vertical-jump-plateau/"><span class="mega-link-title">Fix a Jump Plateau</span><span class="mega-link-sub">Fatigue, gaps &amp; adjustments</span></a></li>
+                  </ul>
+                </div>
+              </div>
+              <div class="mega-footer">
+                <a href="../blog/">Browse All 15 Guides →</a>
+                <a href="../tools/">7 Free Vertical Jump Calculators →</a>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item"><a href="../tools/" class="nav-link active">Tools</a></li>
+          <li class="nav-item"><a href="../#contact" class="nav-link">Support</a></li>
         </ul>
       </nav>
 
-      <div class="nav-right">
-        <a href="../#early-access" class="btn btn-primary">Get Early Access</a>
-      </div>
+      <a href="../#early-access" class="btn btn-primary nav-cta">Get Early Access</a>
 
-      <button id="mobile-menu-toggle" class="mobile-menu-btn" aria-expanded="false" aria-controls="main-nav-links">
-        Menu
+      <button id="mobile-menu-toggle" class="mobile-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M3 5H17M3 10H17M3 15H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
       </button>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <a href="../">Home</a>
+      <a href="../#how-it-works">How It Works</a>
+      <a href="../#features">Features</a>
+      <a href="../blog/">Blog (All 15 Guides)</a>
+      <a href="../blog/vertical-jump-training/" class="mobile-sub">Vertical Jump Training</a>
+      <a href="../blog/vertical-jump-measurement/" class="mobile-sub">Vertical Jump Measurement</a>
+      <a href="../blog/dunking/" class="mobile-sub">Dunking</a>
+      <a href="../blog/jump-biomechanics/" class="mobile-sub">Jump Biomechanics</a>
+      <a href="../blog/athletic-performance/" class="mobile-sub">Athletic Performance</a>
+      <a href="../tools/">Free Calculators (7)</a>
+      <a href="../#contact">Support</a>
+      <a href="../#early-access" class="btn btn-primary">Get Early Access</a>
     </div>
   </header>
   <main>
@@ -164,6 +235,6 @@
       <small>© 2026 VertLab. All rights reserved.</small>
     </div>
   </footer>
-  <script src="../script.js" defer></script>
+  <script src="../script.js?v=3" defer></script>
 </body>
 </html>
