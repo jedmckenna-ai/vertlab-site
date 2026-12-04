@@ -1,9 +1,291 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VertLab Privacy Policy</title><style>body{margin:0;background:#101112;color:#eee;font:17px/1.65 system-ui,sans-serif}main{max-width:820px;margin:auto;padding:40px 24px 80px}a{color:#e6cb79}h1{font-size:38px;line-height:1.15}h2{font-size:23px;margin-top:32px}small{color:#aaa}</style></head><body><main><p><a href="/">VertLab</a></p><h1>VertLab Privacy Policy</h1><p><small>Effective December 3, 2026. Applies to the VertLab mobile app and website, operated by Orious.</small></p>
-<h2>Information used by VertLab</h2><p>VertLab measures vertical jumps and provides training and technique feedback. Your local athlete profile, jump measurements, biomechanics, training preferences and workout history are stored on your device. Camera and photo-library access are used to record or select jump videos. Raw videos remain on your device by default.</p>
-<h2>Optional AI features</h2><p>When you request AI technique feedback, selected image keyframes, jump measurements, biomechanics and athlete history are sent securely through our Supabase service to Google Gemini for analysis. AI coaching sends your question and relevant training context. These features require transmitting this information off your device. Avoid including other people or unrelated personal information in videos and messages.</p>
-<h2>Accounts, cloud backup and subscriptions</h2><p>An email account is optional for local use. Supabase processes account identifiers, authentication details and, when you enable backup, your profile, performance metrics and training programs. A guest authentication identifier may be created for billing and paid services without an email account. RevenueCat and Apple App Store or Google Play process purchase identifiers, receipts, subscription status and technical device information to provide and restore paid access. We do not receive your full payment card number or store password.</p>
-<h2>Service providers and purposes</h2><p>We use data to provide measurement, coaching, training, authentication, backups, purchase validation, support, reliability and security. Supabase, Google Gemini, RevenueCat, Apple, Google Play and our website infrastructure providers process the information necessary for their services. Network requests can include IP addresses, device or app metadata and security logs. Provider processing and retention are also subject to their privacy policies. VertLab does not sell personal data or use it for targeted advertising. The app contains no ads.</p>
-<h2>Retention and your choices</h2><p>Local information remains until you delete it, remove the app or reset its storage. Service data is kept as needed to provide the service, maintain security, meet legal obligations and handle purchases, until deletion where applicable. You can revoke camera or photo access in device settings, decline optional cloud features and request access, correction or deletion. Internet transfers use encrypted HTTPS connections; no system can guarantee absolute security.</p>
-<h2>Delete your data or account</h2><p>In VertLab, open Profile and use <strong>Delete All Data &amp; Account</strong>. Sign in to your linked cloud account first if you use backup. For an outside-the-app request, see <a href="/delete-account/">account and data deletion</a> or email <a href="mailto:mh.hachem98@gmail.com?subject=VertLab%20data%20deletion">mh.hachem98@gmail.com</a>. Include your account email and the request; never send passwords or payment details. We may verify ownership before removing cloud records. Store transaction records or legally necessary security records may be retained. Deleting data does not cancel a subscription; cancel it separately in your app-store subscription settings.</p>
-<h2>Age and fitness information</h2><p>VertLab is intended for people aged 13 and older. It provides general fitness information and is not a medical device or a substitute for professional medical advice. Contact us if information from a child under 13 was provided.</p>
-<h2>Contact and updates</h2><p>Contact Orious about VertLab privacy at <a href="mailto:mh.hachem98@gmail.com">mh.hachem98@gmail.com</a>. We may update this policy as the service changes; the effective date identifies the current version.</p></main></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Privacy Policy | VertLab</title>
+  <meta name="description" content="VertLab Privacy Policy covering on-device video storage, explicit OpenAI consent for jump analysis and LeCoach, data retention, and account deletion." />
+  <link rel="canonical" href="https://vertlab.app/privacy/" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#dc2626" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VertLab" />
+  <meta property="og:title" content="Privacy Policy | VertLab" />
+  <meta property="og:description" content="VertLab Privacy Policy covering on-device video storage, explicit OpenAI consent for jump analysis and LeCoach, data retention, and account deletion." />
+  <meta property="og:url" content="https://vertlab.app/privacy/" />
+  <meta property="og:image" content="https://vertlab.app/assets/hero-athlete.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Privacy Policy | VertLab" />
+  <meta name="twitter:description" content="VertLab Privacy Policy covering on-device video storage, explicit OpenAI consent for jump analysis and LeCoach, data retention, and account deletion." />
+  <link rel="icon" type="image/png" href="../assets/vertlab-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800;1,900&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../styles.css?v=4" />
+  <link rel="stylesheet" href="../assets/blog.css?v=4" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://vertlab.app/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Privacy Policy"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a href="../" class="brand-link" aria-label="VertLab Home">
+        <img src="../assets/vertlab-logo.png" alt="VertLab logo" width="48" height="48" />
+        <span>Vert<em>Lab</em></span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-menu">
+          <li class="nav-item"><a href="../" class="nav-link">Home</a></li>
+          <li class="nav-item"><a href="../#how-it-works" class="nav-link">How It Works</a></li>
+          <li class="nav-item"><a href="../#features" class="nav-link">Features</a></li>
+          <li class="nav-item has-mega">
+            <a href="../blog/" class="nav-link" aria-haspopup="true">
+              Blog
+              <svg class="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <div class="mega-menu" role="region" aria-label="Blog Pillars">
+              <div class="mega-grid">
+                <div class="mega-col">
+                  <a href="../blog/vertical-jump-training/" class="mega-heading">Jump Training</a>
+                  <ul class="mega-links">
+                    <li><a href="../blog/vertical-jump-training/how-to-increase-vertical-jump/"><span class="mega-link-title">How to Increase Your Vertical</span><span class="mega-link-sub">Complete training blueprint</span></a></li>
+                    <li><a href="../blog/vertical-jump-training/best-vertical-jump-exercises/"><span class="mega-link-title">10 Best Jump Exercises</span><span class="mega-link-sub">Sets, reps &amp; progression</span></a></li>
+                    <li><a href="../blog/vertical-jump-training/12-week-vertical-jump-program/"><span class="mega-link-title">12-Week Jump Program</span><span class="mega-link-sub">Weekly strength &amp; plyos</span></a></li>
+                  </ul>
+                </div>
+                <div class="mega-col">
+                  <a href="../blog/vertical-jump-measurement/" class="mega-heading">Measurement</a>
+                  <ul class="mega-links">
+                    <li><a href="../blog/vertical-jump-measurement/how-to-measure-vertical-jump/"><span class="mega-link-title">Measure Accurately</span><span class="mega-link-sub">Wall, mat, force plate &amp; phone</span></a></li>
+                    <li><a href="../blog/vertical-jump-measurement/what-is-a-good-vertical-jump/"><span class="mega-link-title">Good Vertical Benchmarks</span><span class="mega-link-sub">By age, gender &amp; protocol</span></a></li>
+                    <li><a href="../blog/vertical-jump-measurement/measure-vertical-jump-with-phone/"><span class="mega-link-title">Measure With Your Phone</span><span class="mega-link-sub">120–240 FPS flight-time guide</span></a></li>
+                  </ul>
+                </div>
+                <div class="mega-col">
+                  <a href="../blog/dunking/" class="mega-heading">Dunking</a>
+                  <ul class="mega-links">
+                    <li><a href="../blog/dunking/how-to-dunk-a-basketball/"><span class="mega-link-title">How to Dunk a Basketball</span><span class="mega-link-sub">Reach, approach &amp; drills</span></a></li>
+                    <li><a href="../blog/dunking/how-high-to-jump-to-dunk/"><span class="mega-link-title">Height Needed to Dunk</span><span class="mega-link-sub">Standing reach &amp; clearance math</span></a></li>
+                    <li><a href="../blog/dunking/one-foot-vs-two-foot-jumping/"><span class="mega-link-title">One-Foot vs. Two-Foot</span><span class="mega-link-sub">Pick &amp; train your best takeoff</span></a></li>
+                  </ul>
+                </div>
+                <div class="mega-col">
+                  <a href="../blog/jump-biomechanics/" class="mega-heading">Biomechanics</a>
+                  <ul class="mega-links">
+                    <li><a href="../blog/jump-biomechanics/science-of-vertical-jumping/"><span class="mega-link-title">Science of Vertical Jumping</span><span class="mega-link-sub">Impulse, SSC &amp; takeoff velocity</span></a></li>
+                    <li><a href="../blog/jump-biomechanics/improve-vertical-jump-technique/"><span class="mega-link-title">Improve Jump Technique</span><span class="mega-link-sub">Arm swing, depth &amp; extension</span></a></li>
+                    <li><a href="../blog/jump-biomechanics/penultimate-step/"><span class="mega-link-title">The Penultimate Step</span><span class="mega-link-sub">Momentum conversion drills</span></a></li>
+                  </ul>
+                </div>
+                <div class="mega-col">
+                  <a href="../blog/athletic-performance/" class="mega-heading">Performance</a>
+                  <ul class="mega-links">
+                    <li><a href="../blog/athletic-performance/explosive-athletic-power/"><span class="mega-link-title">Explosive Athletic Power</span><span class="mega-link-sub">Strength, speed &amp; RFD</span></a></li>
+                    <li><a href="../blog/athletic-performance/strong-but-cant-jump-high/"><span class="mega-link-title">Strong but Can't Jump?</span><span class="mega-link-sub">Fix strength-to-jump transfer</span></a></li>
+                    <li><a href="../blog/athletic-performance/vertical-jump-plateau/"><span class="mega-link-title">Fix a Jump Plateau</span><span class="mega-link-sub">Fatigue, gaps &amp; adjustments</span></a></li>
+                  </ul>
+                </div>
+              </div>
+              <div class="mega-footer">
+                <a href="../blog/">Browse All 15 Guides →</a>
+                <a href="../tools/">7 Free Vertical Jump Calculators →</a>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item"><a href="../tools/" class="nav-link">Tools</a></li>
+          <li class="nav-item"><a href="../support/" class="nav-link">Support</a></li>
+        </ul>
+      </nav>
+
+      <a href="../#early-access" class="btn btn-primary nav-cta">Get Early Access</a>
+
+      <button id="mobile-menu-toggle" class="mobile-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M3 5H17M3 10H17M3 15H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <a href="../">Home</a>
+      <a href="../#how-it-works">How It Works</a>
+      <a href="../#features">Features</a>
+      <a href="../blog/">Blog (All 15 Guides)</a>
+      <a href="../blog/vertical-jump-training/" class="mobile-sub">Vertical Jump Training</a>
+      <a href="../blog/vertical-jump-measurement/" class="mobile-sub">Vertical Jump Measurement</a>
+      <a href="../blog/dunking/" class="mobile-sub">Dunking</a>
+      <a href="../blog/jump-biomechanics/" class="mobile-sub">Jump Biomechanics</a>
+      <a href="../blog/athletic-performance/" class="mobile-sub">Athletic Performance</a>
+      <a href="../tools/">Free Calculators (7)</a>
+      <a href="../support/">Support</a>
+      <a href="../#early-access" class="btn btn-primary">Get Early Access</a>
+    </div>
+  </header>
+  <main>
+<nav class="breadcrumbs" aria-label="Breadcrumb"><div class="wrap"><ol><li><a href="../">Home</a></li><li aria-current="page">Privacy Policy</li></ol></div></nav>
+    <section class="page-hero">
+      <div class="wrap">
+        <span class="kicker"><span class="slashes"><i></i><i></i></span>Legal &amp; Privacy</span>
+        <h1 class="poster h1">VertLab Privacy Policy</h1>
+        <p class="page-meta">Effective December 4, 2026 · Operated by Orious · Contact: <a href="mailto:support@vertlab.app" style="color:var(--red);">support@vertlab.app</a></p>
+      </div>
+    </section>
+    <section>
+      <div class="wrap">
+        <div class="legal-body">
+          <div class="legal-callout">
+            <strong>Privacy at a glance:</strong> Your full raw jump videos stay on your device by default. Before VertLab sends extracted still frames or performance metrics to OpenAI for jump measurement or LeCoach coaching reports, we ask for your <strong>explicit consent</strong>—and you can revoke consent anytime in <strong>Profile → Settings → AI Data &amp; Privacy</strong>. VertLab never sells personal data and contains no ads.
+          </div>
+
+          <h2>1. Information Used by VertLab</h2>
+          <p>VertLab measures vertical jumps, builds personalized training programs, and generates LeCoach coaching reports. Depending on the features you choose to use, VertLab stores or processes:</p>
+          <ul>
+            <li><strong>Local profile &amp; preferences:</strong> Optional height, weight, experience level, training schedule, equipment access, jump focus, unit preferences, and theme settings—all stored locally on your device.</li>
+            <li><strong>Jump measurements &amp; workout history:</strong> Recorded jump heights, airtimes, timestamps, chosen takeoff/landing frame metadata, coaching reports, and completed workout logs stored on your device.</li>
+            <li><strong>Camera &amp; photo library access:</strong> Used strictly when you record a jump in-app, import a video from your library, or export a recorded video back to your camera roll. Full raw video files remain on your device unless you explicitly opt into cloud video backup.</li>
+          </ul>
+
+          <h2>2. AI Processing, OpenAI &amp; Explicit Consent</h2>
+          <p>VertLab uses automated AI vision and coaching services powered by <strong>OpenAI</strong> (routed securely through VertLab's Supabase backend) to perform two core functions:</p>
+          <ul>
+            <li><strong>Automated jump frame selection:</strong> Identifying exact takeoff and landing frames from selected still images extracted from your 4-second jump clip. Jump height is then calculated deterministically from original video timestamps.</li>
+            <li><strong>LeCoach coaching reports &amp; technique feedback:</strong> Reviewing your measured jump metrics, selected jump frames, training profile, and progress history to generate personalized technique weaknesses, improvements, and next-focus recommendations.</li>
+          </ul>
+          <p><strong>Your explicit consent is required first.</strong> Before VertLab sends any jump images or performance metrics to OpenAI, the app presents a dedicated consent prompt explaining what is shared and with whom. No data is transmitted to OpenAI if you decline.</p>
+          <p><strong>Data minimization &amp; retention:</strong> VertLab sends only selected extracted still frames and relevant performance metrics—never your full raw video file. OpenAI API requests are sent over encrypted HTTPS with server-side response storage disabled (<code>store: false</code>) so your jump frames and data are not retained by OpenAI for model training. Minimal operational usage metadata (such as timestamp, model identifier, image count, token count, and latency) is logged on VertLab's backend strictly for rate limiting, abuse prevention, and cost controls.</p>
+          <p><strong>Revoking consent:</strong> You can revoke OpenAI sharing consent at any time in the app under <strong>Profile → Settings → AI Data &amp; Privacy</strong>. Once revoked, VertLab immediately stops sending data to OpenAI until you choose to re-enable consent.</p>
+          <p>Please avoid capturing bystanders or unrelated personal information in jump videos or coaching prompts.</p>
+
+          <h2>3. Optional Accounts, Cloud Backup &amp; Subscriptions</h2>
+          <p>No email account is required to use VertLab locally. If you choose to create an optional cloud backup account, <strong>Supabase</strong> processes your authentication credentials and synced profile, jump history, and training program data. A pseudonymous authentication identifier may also be used to verify paid entitlements without requiring an email address.</p>
+          <p>Subscriptions and introductory offers are processed by <strong>Apple App Store</strong>, <strong>Google Play</strong>, and <strong>RevenueCat</strong>. These providers process purchase receipts, entitlement status, subscription identifiers, and technical device metadata to unlock and restore VertLab Pro access. VertLab never receives your payment card number or store password. If you redeem an access code, the code is verified server-side against a cryptographic hash and linked entitlement status.</p>
+
+          <h2>4. Website Waitlist &amp; Support Inquiries</h2>
+          <p>When you join the early access waitlist on <code>vertlab.app</code> or email <a href="mailto:support@vertlab.app">support@vertlab.app</a>, we use your email address solely to notify you about launch updates or respond to your support request. We do not sell or share your email address with third-party marketers.</p>
+
+          <h2>5. Service Providers &amp; Legal Compliance</h2>
+          <p>VertLab works with trusted infrastructure and billing providers—including <strong>Supabase</strong>, <strong>OpenAI</strong>, <strong>RevenueCat</strong>, <strong>Apple</strong>, <strong>Google Play</strong>, and our static website hosting providers—solely to deliver measurement, coaching, backups, billing, security, and support. Standard network metadata (such as IP address, app version, and security logs) may be processed to keep the service reliable and secure. VertLab does not sell personal data, does not use personal data for targeted advertising, and displays no third-party ads.</p>
+
+          <h2>6. Data Retention &amp; Your Choices</h2>
+          <p>Local app data stays on your device until you clear it, uninstall the app, or use in-app deletion. Backend operational logs and optional cloud backup records are retained only as long as needed to provide the service, enforce rate/cost limits, prevent abuse, and satisfy legal or billing obligations.</p>
+          <p>You can revoke camera or photo permissions in your device settings, revoke AI data sharing in VertLab Settings, cancel subscriptions in your App Store or Google Play account settings, or request access, correction, or deletion of your cloud data at any time.</p>
+
+          <h2>7. Deleting Your Account &amp; Data</h2>
+          <p>Inside VertLab, open <strong>Profile</strong> and tap <strong>Delete All Local Data &amp; Cloud Account</strong> to permanently erase your local history, recordings, and any linked cloud backup account. You can also submit a deletion request without opening the app by visiting our <a href="../delete-account/">Account &amp; Data Deletion</a> page or emailing <a href="mailto:support@vertlab.app?subject=VertLab%20Data%20Deletion">support@vertlab.app</a>. Deleting app data does not automatically cancel an active App Store or Google Play subscription; please cancel subscriptions separately in your store settings.</p>
+
+          <h2>8. Age Policy &amp; Fitness Disclaimer</h2>
+          <p>VertLab is intended for users aged 13 and older. We do not knowingly collect personal information from children under 13; if you believe a child under 13 provided data, email <a href="mailto:support@vertlab.app">support@vertlab.app</a> so we can remove it promptly. VertLab provides general athletic measurement and training information and is not a medical device or a substitute for professional medical advice.</p>
+
+          <h2>9. Contact &amp; Policy Updates</h2>
+          <p>If you have questions about this Privacy Policy or your data rights, contact Orious at <a href="mailto:support@vertlab.app">support@vertlab.app</a>. We may update this policy as VertLab evolves; the effective date at the top reflects the latest revision.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a class="brand-link" href="../" style="font-size: 24px;">
+            <img src="../assets/vertlab-logo.png" alt="VertLab logo" width="38" height="38" style="width: 38px; height: 38px;" />
+            <span>Vert<em>Lab</em></span>
+          </a>
+          <p class="footer-tagline">
+            Measure your vertical, refine your technique, and train smarter on iOS and Android.
+          </p>
+          <div class="store-badges is-coming-soon footer-badges">
+            <a href="../#early-access" class="store-badge" tabindex="-1" aria-hidden="true">
+              <svg width="16" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.27-1.6 2.78-.41 6.9 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.24-.02 2.02-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/>
+              </svg>
+              <span class="store-badge-text">
+                <span class="store-badge-kicker">Download on the</span>
+                <span class="store-badge-title">App Store</span>
+              </span>
+            </a>
+            <a href="../#early-access" class="store-badge light" tabindex="-1" aria-hidden="true">
+              <svg width="15" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M3.61 1.814L13.793 12 3.61 22.186a1.5 1.5 0 01-.61-1.21V3.024c0-.5.246-.95.61-1.21z" fill="#4285F4"/>
+                <path d="M17.207 8.586L13.793 12l3.414 3.414 3.857-2.204a1.4 1.4 0 000-2.42l-3.857-2.204z" fill="#FBBC04"/>
+                <path d="M3.61 22.186L13.793 12l3.414 3.414-12.39 7.08a1.48 1.48 0 01-1.207-.308z" fill="#EA4335"/>
+                <path d="M3.61 1.814a1.48 1.48 0 011.207-.308l12.39 7.08L13.793 12 3.61 1.814z" fill="#34A853"/>
+              </svg>
+              <span class="store-badge-text">
+                <span class="store-badge-kicker">Get it on</span>
+                <span class="store-badge-title">Google Play</span>
+              </span>
+            </a>
+            <a href="../#early-access" class="coming-soon-cover" aria-label="Coming soon on iOS and Android">
+              <span class="coming-soon-pill">Coming Soon</span>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col-heading">Training &amp; Guides</h3>
+          <ul class="footer-links">
+            <li><a href="../blog/vertical-jump-training/how-to-increase-vertical-jump/">How to Increase Your Vertical</a></li>
+            <li><a href="../blog/vertical-jump-training/best-vertical-jump-exercises/">10 Best Jump Exercises</a></li>
+            <li><a href="../blog/vertical-jump-training/12-week-vertical-jump-program/">12-Week Jump Program</a></li>
+            <li><a href="../blog/dunking/how-to-dunk-a-basketball/">How to Dunk a Basketball</a></li>
+            <li><a href="../blog/jump-biomechanics/science-of-vertical-jumping/">Science of Vertical Jumping</a></li>
+            <li><a href="../blog/vertical-jump-measurement/measure-vertical-jump-with-phone/">Measure With Your Phone</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-heading">Calculators &amp; Tools</h3>
+          <ul class="footer-links">
+            <li><a href="../tools/vertical-jump-calculator/">Vertical Jump Calculator</a></li>
+            <li><a href="../tools/dunk-calculator/">Dunk Calculator</a></li>
+            <li><a href="../tools/airtime-calculator/">Airtime Calculator</a></li>
+            <li><a href="../tools/vertical-jump-percentile-calculator/">Vertical Jump Percentiles</a></li>
+            <li><a href="../tools/standing-reach-calculator/">Standing Reach Calculator</a></li>
+            <li><a href="../tools/vertical-jump-program-generator/">Jump Program Generator</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-heading">Company &amp; Legal</h3>
+          <ul class="footer-links">
+            <li><a href="../support/">Support &amp; Contact</a></li>
+            <li><a href="../privacy/">Privacy Policy</a></li>
+            <li><a href="../terms/">Terms of Use</a></li>
+            <li><a href="../delete-account/">Delete Account</a></li>
+            <li><a href="../support/#faq">FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <small>© 2026 VertLab. All rights reserved.</small>
+        <span>Vertical jump measurement &amp; training for iOS and Android.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../script.js?v=4" defer></script>
+</body>
+</html>

@@ -83,11 +83,11 @@ Review our guide on [How to Improve Your Vertical Jump Technique](/blog/jump-bio
 
 ## 6. Automated Smartphone Measurement With VertLab
 
-Manually scrubbing slow-motion frames works well, but it slows down testing sessions—especially when you want to log multiple jumps and review mechanics over months of training.
+Manually scrubbing slow-motion frames works well, but it slows down testing sessions—especially when you want to log multiple jumps and track progress over months of training.
 
-Modern video analysis can automate takeoff and landing detection while pose tracking highlights key movement checkpoints across your jump. It is important to be transparent about scientific evidence: peer-reviewed validation of established flight-time smartphone methods (*Gençoğlu et al., 2023*) confirms the underlying approach is sound, while any new software tool still requires independent validation across devices, lighting conditions, and jump styles.
+Modern video analysis can automate takeoff and landing detection directly from high-frame-rate footage while preserving original frame timestamps. It is important to be transparent about scientific evidence: peer-reviewed validation of established flight-time smartphone methods (*Gençoğlu et al., 2023*) confirms the underlying approach is sound, while any software tool still benefits from clean filming habits across devices, lighting conditions, and jump styles.
 
-**VertLab** is being built specifically to pair physics-based takeoff/landing flight-time measurement with actionable technique feedback and personalized jump training—right from your phone camera. Join VertLab Early Access below to follow development and be first in line at launch.
+**VertLab** pairs physics-based takeoff and landing flight-time measurement with **LeCoach** personalized coaching reports and adaptive jump training—right from your phone camera. Join VertLab Early Access below to be notified at launch.
 
 ## Explore More in This Pillar
 

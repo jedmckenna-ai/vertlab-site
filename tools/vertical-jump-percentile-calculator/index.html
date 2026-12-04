@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
+  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Vertical Jump Percentile Calculator &amp; Athletic Benchmarks | VertLab</title>
   <meta name="description" content="Compare your vertical jump against transparent population-specific reference groups by sex and athletic level, with clear testing protocol context." />
@@ -24,8 +24,8 @@
     href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800;1,900&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="../../styles.css?v=3" />
-  <link rel="stylesheet" href="../../assets/blog.css?v=3" />
+  <link rel="stylesheet" href="../../styles.css?v=4" />
+  <link rel="stylesheet" href="../../assets/blog.css?v=4" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -162,7 +162,7 @@
             </div>
           </li>
           <li class="nav-item"><a href="../../tools/" class="nav-link active">Tools</a></li>
-          <li class="nav-item"><a href="../../#contact" class="nav-link">Support</a></li>
+          <li class="nav-item"><a href="../../support/" class="nav-link">Support</a></li>
         </ul>
       </nav>
 
@@ -186,7 +186,7 @@
       <a href="../../blog/jump-biomechanics/" class="mobile-sub">Jump Biomechanics</a>
       <a href="../../blog/athletic-performance/" class="mobile-sub">Athletic Performance</a>
       <a href="../../tools/">Free Calculators (7)</a>
-      <a href="../../#contact">Support</a>
+      <a href="../../support/">Support</a>
       <a href="../../#early-access" class="btn btn-primary">Get Early Access</a>
     </div>
   </header>
@@ -296,24 +296,86 @@
   </main>
   <footer class="footer">
     <div class="wrap">
-      <a class="brand-link" href="../../" style="font-size: 24px;">
-        <img src="../../assets/vertlab-logo.png" alt="VertLab logo" style="width: 38px; height: 38px;" />
-        <span>Vert<em>Lab</em></span>
-      </a>
-      <nav aria-label="Footer">
-        <a href="../../">Home</a>
-        <a href="../../#how-it-works">How It Works</a>
-        <a href="../../#features">Features</a>
-        <a href="../../tools/">Calculators</a>
-        <a href="../../blog/">Blog</a>
-        <a href="../../blog/vertical-jump-training/">Training</a>
-        <a href="../../blog/vertical-jump-measurement/">Measurement</a>
-        <a href="../../blog/dunking/">Dunking</a>
-      </nav>
-      <small>© 2026 VertLab. All rights reserved.</small>
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a class="brand-link" href="../../" style="font-size: 24px;">
+            <img src="../../assets/vertlab-logo.png" alt="VertLab logo" width="38" height="38" style="width: 38px; height: 38px;" />
+            <span>Vert<em>Lab</em></span>
+          </a>
+          <p class="footer-tagline">
+            Measure your vertical, refine your technique, and train smarter on iOS and Android.
+          </p>
+          <div class="store-badges is-coming-soon footer-badges">
+            <a href="../../#early-access" class="store-badge" tabindex="-1" aria-hidden="true">
+              <svg width="16" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.27-1.6 2.78-.41 6.9 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.24-.02 2.02-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/>
+              </svg>
+              <span class="store-badge-text">
+                <span class="store-badge-kicker">Download on the</span>
+                <span class="store-badge-title">App Store</span>
+              </span>
+            </a>
+            <a href="../../#early-access" class="store-badge light" tabindex="-1" aria-hidden="true">
+              <svg width="15" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M3.61 1.814L13.793 12 3.61 22.186a1.5 1.5 0 01-.61-1.21V3.024c0-.5.246-.95.61-1.21z" fill="#4285F4"/>
+                <path d="M17.207 8.586L13.793 12l3.414 3.414 3.857-2.204a1.4 1.4 0 000-2.42l-3.857-2.204z" fill="#FBBC04"/>
+                <path d="M3.61 22.186L13.793 12l3.414 3.414-12.39 7.08a1.48 1.48 0 01-1.207-.308z" fill="#EA4335"/>
+                <path d="M3.61 1.814a1.48 1.48 0 011.207-.308l12.39 7.08L13.793 12 3.61 1.814z" fill="#34A853"/>
+              </svg>
+              <span class="store-badge-text">
+                <span class="store-badge-kicker">Get it on</span>
+                <span class="store-badge-title">Google Play</span>
+              </span>
+            </a>
+            <a href="../../#early-access" class="coming-soon-cover" aria-label="Coming soon on iOS and Android">
+              <span class="coming-soon-pill">Coming Soon</span>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col-heading">Training &amp; Guides</h3>
+          <ul class="footer-links">
+            <li><a href="../../blog/vertical-jump-training/how-to-increase-vertical-jump/">How to Increase Your Vertical</a></li>
+            <li><a href="../../blog/vertical-jump-training/best-vertical-jump-exercises/">10 Best Jump Exercises</a></li>
+            <li><a href="../../blog/vertical-jump-training/12-week-vertical-jump-program/">12-Week Jump Program</a></li>
+            <li><a href="../../blog/dunking/how-to-dunk-a-basketball/">How to Dunk a Basketball</a></li>
+            <li><a href="../../blog/jump-biomechanics/science-of-vertical-jumping/">Science of Vertical Jumping</a></li>
+            <li><a href="../../blog/vertical-jump-measurement/measure-vertical-jump-with-phone/">Measure With Your Phone</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-heading">Calculators &amp; Tools</h3>
+          <ul class="footer-links">
+            <li><a href="../../tools/vertical-jump-calculator/">Vertical Jump Calculator</a></li>
+            <li><a href="../../tools/dunk-calculator/">Dunk Calculator</a></li>
+            <li><a href="../../tools/airtime-calculator/">Airtime Calculator</a></li>
+            <li><a href="../../tools/vertical-jump-percentile-calculator/">Vertical Jump Percentiles</a></li>
+            <li><a href="../../tools/standing-reach-calculator/">Standing Reach Calculator</a></li>
+            <li><a href="../../tools/vertical-jump-program-generator/">Jump Program Generator</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-heading">Company &amp; Legal</h3>
+          <ul class="footer-links">
+            <li><a href="../../support/">Support &amp; Contact</a></li>
+            <li><a href="../../privacy/">Privacy Policy</a></li>
+            <li><a href="../../terms/">Terms of Use</a></li>
+            <li><a href="../../delete-account/">Delete Account</a></li>
+            <li><a href="../../support/#faq">FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <small>© 2026 VertLab. All rights reserved.</small>
+        <span>Vertical jump measurement &amp; training for iOS and Android.</span>
+      </div>
     </div>
   </footer>
-  <script src="../../script.js?v=3" defer></script>
-  <script src="../../assets/tools.js?v=3" defer></script>
+  <script src="../../script.js?v=4" defer></script>
+  <script src="../../assets/tools.js?v=4" defer></script>
 </body>
 </html>

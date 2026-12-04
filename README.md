@@ -6,7 +6,8 @@ Official marketing website, SEO editorial blog, and free interactive vertical ju
 
 - `index.html` — Marketing landing page (`https://vertlab.app/`)
 - `styles.css` & `assets/blog.css` — Shared white-and-athletic-red design system
-- `script.js` — Interactive hero phones, flight-time physics lab, AI coach demo, and early-access modal
+- `script.js` — Interactive hero phones, flight-time physics demo, LeCoach report preview, waitlist, and support helpers
+- `privacy/`, `support/`, `terms/`, `delete-account/` — Legal, OpenAI AI consent disclosures, Support & FAQ, and account deletion pages
 - `assets/tools.js` — Client-side interactive calculators for all 7 free tools
 - `blog/` — Static SEO blog hub (`/blog/`), 5 pillar landing pages, and 15 peer-reviewed-reference articles:
   - `/blog/vertical-jump-training/`

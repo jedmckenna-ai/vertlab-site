@@ -28,8 +28,8 @@ SITE_URL = "https://vertlab.app"
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT_DIR = ROOT / "content"
 ARTICLES_DIR = CONTENT_DIR / "articles"
-PUBLISH_DATE = "2026-12-01"
-PUBLISH_DATE_HUMAN = "December 1, 2026"
+PUBLISH_DATE = "2026-12-04"
+PUBLISH_DATE_HUMAN = "December 4, 2026"
 
 # Verified peer-reviewed reference catalog (formatted cleanly when cited)
 VERIFIED_REFS: Dict[str, str] = {
@@ -328,7 +328,7 @@ def render_header(rel_prefix: str, active_nav: str) -> str:
             </div>
           </li>
           <li class="nav-item"><a href="{rel_prefix}tools/" class="{cls('tools')}">Tools</a></li>
-          <li class="nav-item"><a href="{rel_prefix}#contact" class="nav-link">Support</a></li>
+          <li class="nav-item"><a href="{rel_prefix}support/" class="{cls('support')}">Support</a></li>
         </ul>
       </nav>
 
@@ -352,7 +352,7 @@ def render_header(rel_prefix: str, active_nav: str) -> str:
       <a href="{rel_prefix}blog/jump-biomechanics/" class="mobile-sub">Jump Biomechanics</a>
       <a href="{rel_prefix}blog/athletic-performance/" class="mobile-sub">Athletic Performance</a>
       <a href="{rel_prefix}tools/">Free Calculators (7)</a>
-      <a href="{rel_prefix}#contact">Support</a>
+      <a href="{rel_prefix}support/">Support</a>
       <a href="{rel_prefix}#early-access" class="btn btn-primary">Get Early Access</a>
     </div>
   </header>"""
@@ -361,21 +361,83 @@ def render_header(rel_prefix: str, active_nav: str) -> str:
 def render_footer(rel_prefix: str) -> str:
     return f"""  <footer class="footer">
     <div class="wrap">
-      <a class="brand-link" href="{rel_prefix}" style="font-size: 24px;">
-        <img src="{rel_prefix}assets/vertlab-logo.png" alt="VertLab logo" style="width: 38px; height: 38px;" />
-        <span>Vert<em>Lab</em></span>
-      </a>
-      <nav aria-label="Footer">
-        <a href="{rel_prefix}">Home</a>
-        <a href="{rel_prefix}#how-it-works">How It Works</a>
-        <a href="{rel_prefix}#features">Features</a>
-        <a href="{rel_prefix}tools/">Calculators</a>
-        <a href="{rel_prefix}blog/">Blog</a>
-        <a href="{rel_prefix}blog/vertical-jump-training/">Training</a>
-        <a href="{rel_prefix}blog/vertical-jump-measurement/">Measurement</a>
-        <a href="{rel_prefix}blog/dunking/">Dunking</a>
-      </nav>
-      <small>© 2026 VertLab. All rights reserved.</small>
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a class="brand-link" href="{rel_prefix}" style="font-size: 24px;">
+            <img src="{rel_prefix}assets/vertlab-logo.png" alt="VertLab logo" width="38" height="38" style="width: 38px; height: 38px;" />
+            <span>Vert<em>Lab</em></span>
+          </a>
+          <p class="footer-tagline">
+            Measure your vertical, refine your technique, and train smarter on iOS and Android.
+          </p>
+          <div class="store-badges is-coming-soon footer-badges">
+            <a href="{rel_prefix}#early-access" class="store-badge" tabindex="-1" aria-hidden="true">
+              <svg width="16" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.27-1.6 2.78-.41 6.9 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.24-.02 2.02-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/>
+              </svg>
+              <span class="store-badge-text">
+                <span class="store-badge-kicker">Download on the</span>
+                <span class="store-badge-title">App Store</span>
+              </span>
+            </a>
+            <a href="{rel_prefix}#early-access" class="store-badge light" tabindex="-1" aria-hidden="true">
+              <svg width="15" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M3.61 1.814L13.793 12 3.61 22.186a1.5 1.5 0 01-.61-1.21V3.024c0-.5.246-.95.61-1.21z" fill="#4285F4"/>
+                <path d="M17.207 8.586L13.793 12l3.414 3.414 3.857-2.204a1.4 1.4 0 000-2.42l-3.857-2.204z" fill="#FBBC04"/>
+                <path d="M3.61 22.186L13.793 12l3.414 3.414-12.39 7.08a1.48 1.48 0 01-1.207-.308z" fill="#EA4335"/>
+                <path d="M3.61 1.814a1.48 1.48 0 011.207-.308l12.39 7.08L13.793 12 3.61 1.814z" fill="#34A853"/>
+              </svg>
+              <span class="store-badge-text">
+                <span class="store-badge-kicker">Get it on</span>
+                <span class="store-badge-title">Google Play</span>
+              </span>
+            </a>
+            <a href="{rel_prefix}#early-access" class="coming-soon-cover" aria-label="Coming soon on iOS and Android">
+              <span class="coming-soon-pill">Coming Soon</span>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col-heading">Training &amp; Guides</h3>
+          <ul class="footer-links">
+            <li><a href="{rel_prefix}blog/vertical-jump-training/how-to-increase-vertical-jump/">How to Increase Your Vertical</a></li>
+            <li><a href="{rel_prefix}blog/vertical-jump-training/best-vertical-jump-exercises/">10 Best Jump Exercises</a></li>
+            <li><a href="{rel_prefix}blog/vertical-jump-training/12-week-vertical-jump-program/">12-Week Jump Program</a></li>
+            <li><a href="{rel_prefix}blog/dunking/how-to-dunk-a-basketball/">How to Dunk a Basketball</a></li>
+            <li><a href="{rel_prefix}blog/jump-biomechanics/science-of-vertical-jumping/">Science of Vertical Jumping</a></li>
+            <li><a href="{rel_prefix}blog/vertical-jump-measurement/measure-vertical-jump-with-phone/">Measure With Your Phone</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-heading">Calculators &amp; Tools</h3>
+          <ul class="footer-links">
+            <li><a href="{rel_prefix}tools/vertical-jump-calculator/">Vertical Jump Calculator</a></li>
+            <li><a href="{rel_prefix}tools/dunk-calculator/">Dunk Calculator</a></li>
+            <li><a href="{rel_prefix}tools/airtime-calculator/">Airtime Calculator</a></li>
+            <li><a href="{rel_prefix}tools/vertical-jump-percentile-calculator/">Vertical Jump Percentiles</a></li>
+            <li><a href="{rel_prefix}tools/standing-reach-calculator/">Standing Reach Calculator</a></li>
+            <li><a href="{rel_prefix}tools/vertical-jump-program-generator/">Jump Program Generator</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-heading">Company &amp; Legal</h3>
+          <ul class="footer-links">
+            <li><a href="{rel_prefix}support/">Support &amp; Contact</a></li>
+            <li><a href="{rel_prefix}privacy/">Privacy Policy</a></li>
+            <li><a href="{rel_prefix}terms/">Terms of Use</a></li>
+            <li><a href="{rel_prefix}delete-account/">Delete Account</a></li>
+            <li><a href="{rel_prefix}support/#faq">FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <small>© 2026 VertLab. All rights reserved.</small>
+        <span>Vertical jump measurement &amp; training for iOS and Android.</span>
+      </div>
     </div>
   </footer>"""
 
@@ -398,13 +460,13 @@ def render_page_shell(
         for block in json_ld_blocks
     )
     scripts_html = "".join(
-        f'  <script src="{rel_prefix}{s}?v=3" defer></script>\n'
+        f'  <script src="{rel_prefix}{s}?v=4" defer></script>\n'
         for s in (extra_scripts or [])
     )
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
+  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>{html.escape(title)}</title>
   <meta name="description" content="{html.escape(description)}" />
@@ -427,8 +489,8 @@ def render_page_shell(
     href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800;1,900&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="{rel_prefix}styles.css?v=3" />
-  <link rel="stylesheet" href="{rel_prefix}assets/blog.css?v=3" />
+  <link rel="stylesheet" href="{rel_prefix}styles.css?v=4" />
+  <link rel="stylesheet" href="{rel_prefix}assets/blog.css?v=4" />
 {ld_scripts}
 </head>
 <body>
@@ -437,7 +499,7 @@ def render_page_shell(
 {body_html}
   </main>
 {render_footer(rel_prefix)}
-  <script src="{rel_prefix}script.js?v=3" defer></script>
+  <script src="{rel_prefix}script.js?v=4" defer></script>
 {scripts_html}</body>
 </html>
 """
@@ -1237,7 +1299,345 @@ def build() -> None:
     )
     sitemap_urls.append(("/tools/", "0.90"))
 
-    # 6. Write sitemap.xml & robots.txt
+    # 6. Build Legal & Support Pages (/privacy/, /support/, /terms/, /delete-account/)
+    rel_prefix = "../"
+
+    # 6a. Privacy Policy (/privacy/index.html)
+    bc_html, bc_ld = make_breadcrumbs([("Home", "/"), ("Privacy Policy", None)], rel_prefix)
+    privacy_body = f"""{bc_html}
+    <section class="page-hero">
+      <div class="wrap">
+        <span class="kicker"><span class="slashes"><i></i><i></i></span>Legal &amp; Privacy</span>
+        <h1 class="poster h1">VertLab Privacy Policy</h1>
+        <p class="page-meta">Effective December 4, 2026 · Operated by Orious · Contact: <a href="mailto:support@vertlab.app" style="color:var(--red);">support@vertlab.app</a></p>
+      </div>
+    </section>
+    <section>
+      <div class="wrap">
+        <div class="legal-body">
+          <div class="legal-callout">
+            <strong>Privacy at a glance:</strong> Your full raw jump videos stay on your device by default. Before VertLab sends extracted still frames or performance metrics to OpenAI for jump measurement or LeCoach coaching reports, we ask for your <strong>explicit consent</strong>—and you can revoke consent anytime in <strong>Profile → Settings → AI Data &amp; Privacy</strong>. VertLab never sells personal data and contains no ads.
+          </div>
+
+          <h2>1. Information Used by VertLab</h2>
+          <p>VertLab measures vertical jumps, builds personalized training programs, and generates LeCoach coaching reports. Depending on the features you choose to use, VertLab stores or processes:</p>
+          <ul>
+            <li><strong>Local profile &amp; preferences:</strong> Optional height, weight, experience level, training schedule, equipment access, jump focus, unit preferences, and theme settings—all stored locally on your device.</li>
+            <li><strong>Jump measurements &amp; workout history:</strong> Recorded jump heights, airtimes, timestamps, chosen takeoff/landing frame metadata, coaching reports, and completed workout logs stored on your device.</li>
+            <li><strong>Camera &amp; photo library access:</strong> Used strictly when you record a jump in-app, import a video from your library, or export a recorded video back to your camera roll. Full raw video files remain on your device unless you explicitly opt into cloud video backup.</li>
+          </ul>
+
+          <h2>2. AI Processing, OpenAI &amp; Explicit Consent</h2>
+          <p>VertLab uses automated AI vision and coaching services powered by <strong>OpenAI</strong> (routed securely through VertLab's Supabase backend) to perform two core functions:</p>
+          <ul>
+            <li><strong>Automated jump frame selection:</strong> Identifying exact takeoff and landing frames from selected still images extracted from your 4-second jump clip. Jump height is then calculated deterministically from original video timestamps.</li>
+            <li><strong>LeCoach coaching reports &amp; technique feedback:</strong> Reviewing your measured jump metrics, selected jump frames, training profile, and progress history to generate personalized technique weaknesses, improvements, and next-focus recommendations.</li>
+          </ul>
+          <p><strong>Your explicit consent is required first.</strong> Before VertLab sends any jump images or performance metrics to OpenAI, the app presents a dedicated consent prompt explaining what is shared and with whom. No data is transmitted to OpenAI if you decline.</p>
+          <p><strong>Data minimization &amp; retention:</strong> VertLab sends only selected extracted still frames and relevant performance metrics—never your full raw video file. OpenAI API requests are sent over encrypted HTTPS with server-side response storage disabled (<code>store: false</code>) so your jump frames and data are not retained by OpenAI for model training. Minimal operational usage metadata (such as timestamp, model identifier, image count, token count, and latency) is logged on VertLab's backend strictly for rate limiting, abuse prevention, and cost controls.</p>
+          <p><strong>Revoking consent:</strong> You can revoke OpenAI sharing consent at any time in the app under <strong>Profile → Settings → AI Data &amp; Privacy</strong>. Once revoked, VertLab immediately stops sending data to OpenAI until you choose to re-enable consent.</p>
+          <p>Please avoid capturing bystanders or unrelated personal information in jump videos or coaching prompts.</p>
+
+          <h2>3. Optional Accounts, Cloud Backup &amp; Subscriptions</h2>
+          <p>No email account is required to use VertLab locally. If you choose to create an optional cloud backup account, <strong>Supabase</strong> processes your authentication credentials and synced profile, jump history, and training program data. A pseudonymous authentication identifier may also be used to verify paid entitlements without requiring an email address.</p>
+          <p>Subscriptions and introductory offers are processed by <strong>Apple App Store</strong>, <strong>Google Play</strong>, and <strong>RevenueCat</strong>. These providers process purchase receipts, entitlement status, subscription identifiers, and technical device metadata to unlock and restore VertLab Pro access. VertLab never receives your payment card number or store password. If you redeem an access code, the code is verified server-side against a cryptographic hash and linked entitlement status.</p>
+
+          <h2>4. Website Waitlist &amp; Support Inquiries</h2>
+          <p>When you join the early access waitlist on <code>vertlab.app</code> or email <a href="mailto:support@vertlab.app">support@vertlab.app</a>, we use your email address solely to notify you about launch updates or respond to your support request. We do not sell or share your email address with third-party marketers.</p>
+
+          <h2>5. Service Providers &amp; Legal Compliance</h2>
+          <p>VertLab works with trusted infrastructure and billing providers—including <strong>Supabase</strong>, <strong>OpenAI</strong>, <strong>RevenueCat</strong>, <strong>Apple</strong>, <strong>Google Play</strong>, and our static website hosting providers—solely to deliver measurement, coaching, backups, billing, security, and support. Standard network metadata (such as IP address, app version, and security logs) may be processed to keep the service reliable and secure. VertLab does not sell personal data, does not use personal data for targeted advertising, and displays no third-party ads.</p>
+
+          <h2>6. Data Retention &amp; Your Choices</h2>
+          <p>Local app data stays on your device until you clear it, uninstall the app, or use in-app deletion. Backend operational logs and optional cloud backup records are retained only as long as needed to provide the service, enforce rate/cost limits, prevent abuse, and satisfy legal or billing obligations.</p>
+          <p>You can revoke camera or photo permissions in your device settings, revoke AI data sharing in VertLab Settings, cancel subscriptions in your App Store or Google Play account settings, or request access, correction, or deletion of your cloud data at any time.</p>
+
+          <h2>7. Deleting Your Account &amp; Data</h2>
+          <p>Inside VertLab, open <strong>Profile</strong> and tap <strong>Delete All Local Data &amp; Cloud Account</strong> to permanently erase your local history, recordings, and any linked cloud backup account. You can also submit a deletion request without opening the app by visiting our <a href="../delete-account/">Account &amp; Data Deletion</a> page or emailing <a href="mailto:support@vertlab.app?subject=VertLab%20Data%20Deletion">support@vertlab.app</a>. Deleting app data does not automatically cancel an active App Store or Google Play subscription; please cancel subscriptions separately in your store settings.</p>
+
+          <h2>8. Age Policy &amp; Fitness Disclaimer</h2>
+          <p>VertLab is intended for users aged 13 and older. We do not knowingly collect personal information from children under 13; if you believe a child under 13 provided data, email <a href="mailto:support@vertlab.app">support@vertlab.app</a> so we can remove it promptly. VertLab provides general athletic measurement and training information and is not a medical device or a substitute for professional medical advice.</p>
+
+          <h2>9. Contact &amp; Policy Updates</h2>
+          <p>If you have questions about this Privacy Policy or your data rights, contact Orious at <a href="mailto:support@vertlab.app">support@vertlab.app</a>. We may update this policy as VertLab evolves; the effective date at the top reflects the latest revision.</p>
+        </div>
+      </div>
+    </section>"""
+
+    privacy_file = ROOT / "privacy" / "index.html"
+    privacy_file.parent.mkdir(parents=True, exist_ok=True)
+    privacy_file.write_text(
+        render_page_shell(
+            title="Privacy Policy | VertLab",
+            description="VertLab Privacy Policy covering on-device video storage, explicit OpenAI consent for jump analysis and LeCoach, data retention, and account deletion.",
+            canonical_path="/privacy/",
+            rel_prefix=rel_prefix,
+            active_nav="",
+            body_html=privacy_body,
+            json_ld_blocks=[bc_ld],
+        ),
+        encoding="utf-8",
+    )
+    sitemap_urls.append(("/privacy/", "0.60"))
+
+    # 6b. Support & Contact (/support/index.html)
+    support_faqs = [
+        (
+            "How do I get the most accurate vertical jump measurement?",
+            "Film from the side (profile view) with your full body and feet clearly visible and enough headroom above your head for the entire jump. Recording inside VertLab automatically locks to your camera's highest supported frame rate (up to 240 FPS) for tighter takeoff and landing timing.",
+        ),
+        (
+            "What is LeCoach and how does it work?",
+            "LeCoach reviews your recorded jump measurements, progression trends, and workouts to generate structured coaching reports—highlighting your top technique weaknesses, recent improvements, and next training focus.",
+        ),
+        (
+            "How does VertLab handle my videos and privacy?",
+            "Full raw videos stay on your device by default. Before VertLab sends extracted still frames or performance metrics to OpenAI for jump analysis or LeCoach reports, we ask for your explicit consent. You can revoke consent anytime in Profile → Settings → AI Data & Privacy.",
+        ),
+        (
+            "How do subscriptions, free trials, and cancellations work?",
+            "VertLab Pro offers monthly and annual plans billed through Apple App Store or Google Play, with pricing shown in your local currency inside the app. Eligible new subscribers may see an introductory free trial in the store checkout sheet. You can manage or cancel anytime in your App Store or Google Play subscription settings.",
+        ),
+        (
+            "Can I save my recorded jump videos to my phone's camera roll?",
+            "Yes. VertLab lets you export recorded jump videos directly to Apple Photos or Android Gallery at their original recorded frame rate (60, 120, or 240 FPS) without re-encoding.",
+        ),
+        (
+            "How do I delete my account and data?",
+            "Open Profile inside VertLab and tap Delete All Local Data & Cloud Account, or follow the steps on our Delete Account page or email support@vertlab.app.",
+        ),
+    ]
+    support_faq_html = "".join(
+        f'<details class="faq-card"><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>'
+        for q, a in support_faqs
+    )
+    support_faq_ld = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": q,
+                "acceptedAnswer": {"@type": "Answer", "text": a},
+            }
+            for q, a in support_faqs
+        ],
+    }
+    bc_html, bc_ld = make_breadcrumbs([("Home", "/"), ("Support", None)], rel_prefix)
+    support_body = f"""{bc_html}
+    <section class="page-hero">
+      <div class="wrap">
+        <span class="kicker"><span class="slashes"><i></i><i></i></span>VertLab Support</span>
+        <h1 class="poster h1">How Can We <span class="red-text">Help?</span></h1>
+        <p class="lead" style="max-width:640px;">Questions about jump measurements, LeCoach reports, subscriptions, or privacy? Reach our team directly—we reply to every message.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="support-grid">
+          <div class="support-card">
+            <h2>Direct Support</h2>
+            <p>Email the VertLab team directly for help with the iOS or Android app, billing questions, bug reports, or feature requests.</p>
+            <div class="support-email-box">
+              <a href="mailto:support@vertlab.app">support@vertlab.app</a>
+              <button type="button" class="btn btn-ghost" data-copy-email="support@vertlab.app" style="padding:8px 14px;font-size:12.5px;">Copy email</button>
+            </div>
+            <p style="font-size:13.5px;color:var(--ink-3);margin-bottom:0;">Typical response time: within 1–2 business days. For billing or refund requests, include your platform (iOS or Android) but never send passwords or payment card details.</p>
+
+            <div class="support-links-list">
+              <a href="../privacy/"><span>Privacy Policy &amp; AI Consent</span><span>→</span></a>
+              <a href="../terms/"><span>Terms of Use</span><span>→</span></a>
+              <a href="../delete-account/"><span>Delete Account &amp; Data</span><span>→</span></a>
+            </div>
+          </div>
+
+          <div class="support-card">
+            <h2>Send a Message</h2>
+            <p>Fill out the details below to open a pre-filled message straight to <strong>support@vertlab.app</strong>.</p>
+            <form class="modal-form" id="support-page-form" style="margin-top:0;" novalidate>
+              <div>
+                <label for="support-topic" style="display:block;font-size:12px;font-weight:800;color:var(--ink-3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;">Topic</label>
+                <select id="support-topic" class="modal-input">
+                  <option value="General Support">General Support</option>
+                  <option value="Jump Measurement Help">Jump Measurement Help</option>
+                  <option value="Subscriptions & Billing">Subscriptions &amp; Billing</option>
+                  <option value="Privacy & Data Deletion">Privacy &amp; Data Deletion</option>
+                  <option value="Feature Idea">Feature Idea</option>
+                </select>
+              </div>
+              <div>
+                <label for="support-email" style="display:block;font-size:12px;font-weight:800;color:var(--ink-3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;">Your Email</label>
+                <input type="email" id="support-email" class="modal-input" placeholder="athlete@example.com" required />
+              </div>
+              <div>
+                <label for="support-message" style="display:block;font-size:12px;font-weight:800;color:var(--ink-3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;">Message</label>
+                <textarea id="support-message" class="modal-input" rows="4" placeholder="Tell us your device model, what happened, or how we can help..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Open Email to Support</button>
+              <div class="waitlist-status" id="support-form-status" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-section" id="faq">
+      <div class="wrap">
+        <span class="kicker"><span class="slashes"><i></i><i></i></span>FAQ</span>
+        <h2 class="poster h2" style="margin-top:10px;">Frequently Asked Questions</h2>
+        <div class="faq-grid">
+          {support_faq_html}
+        </div>
+      </div>
+    </section>"""
+
+    support_file = ROOT / "support" / "index.html"
+    support_file.parent.mkdir(parents=True, exist_ok=True)
+    support_file.write_text(
+        render_page_shell(
+            title="Support & FAQ | VertLab",
+            description="Get help with VertLab vertical jump measurement, LeCoach coaching reports, subscriptions, privacy controls, and account management.",
+            canonical_path="/support/",
+            rel_prefix=rel_prefix,
+            active_nav="support",
+            body_html=support_body,
+            json_ld_blocks=[bc_ld, support_faq_ld],
+        ),
+        encoding="utf-8",
+    )
+    sitemap_urls.append(("/support/", "0.70"))
+
+    # 6c. Terms of Use (/terms/index.html)
+    bc_html, bc_ld = make_breadcrumbs([("Home", "/"), ("Terms of Use", None)], rel_prefix)
+    terms_body = f"""{bc_html}
+    <section class="page-hero">
+      <div class="wrap">
+        <span class="kicker"><span class="slashes"><i></i><i></i></span>Legal</span>
+        <h1 class="poster h1">VertLab Terms of Use</h1>
+        <p class="page-meta">Effective December 4, 2026 · Operated by Orious · Contact: <a href="mailto:support@vertlab.app" style="color:var(--red);">support@vertlab.app</a></p>
+      </div>
+    </section>
+    <section>
+      <div class="wrap">
+        <div class="legal-body">
+          <h2>1. Acceptance of Terms</h2>
+          <p>By downloading, accessing, or using the VertLab mobile application or website (<code>vertlab.app</code>), operated by Orious ("we," "us," or "our"), you agree to these Terms of Use and our <a href="../privacy/">Privacy Policy</a>. If you do not agree, do not use VertLab.</p>
+
+          <h2>2. Eligibility</h2>
+          <p>You must be at least 13 years old to use VertLab. If you are under the age of legal majority in your jurisdiction, you must have permission from a parent or legal guardian to use the app and purchase any subscription.</p>
+
+          <h2>3. Fitness, Safety &amp; Measurement Disclaimer</h2>
+          <div class="legal-callout">
+            <strong>Important athletic safety notice:</strong> Vertical jumping, strength training, and plyometric workouts carry an inherent risk of injury. VertLab provides general athletic measurement and training information—it is <strong>not</strong> a medical device, clinical diagnostic tool, or substitute for professional medical or certified coaching advice.
+          </div>
+          <p>Consult a qualified healthcare professional before starting any intensive jumping or strength program, especially if you have a history of knee, ankle, tendon, or back injuries. Stop exercising immediately if you experience sharp pain, dizziness, or discomfort. Jump height estimates depend on filming angle, lighting, camera frame rate, and consistent landing posture.</p>
+
+          <h2>4. Subscriptions, Trials &amp; Auto-Renewal</h2>
+          <ul>
+            <li><strong>VertLab Pro plans:</strong> Paid features are offered via auto-renewing monthly and annual subscriptions purchased through the Apple App Store or Google Play. Current pricing is displayed in your local currency inside the app before checkout.</li>
+            <li><strong>Introductory offers &amp; free trials:</strong> Where offered by the App Store or Google Play, eligible new subscribers may receive a free trial. Unless canceled at least 24 hours before the end of the trial or billing period, your subscription automatically renews at the stated store price.</li>
+            <li><strong>Managing &amp; canceling:</strong> Subscriptions are billed and managed through your Apple ID or Google Play account settings. Uninstalling the app or deleting your VertLab account does not automatically cancel an active store subscription.</li>
+            <li><strong>Refunds:</strong> Refunds are handled directly by Apple or Google Play under their respective store policies.</li>
+          </ul>
+
+          <h2>5. AI Features &amp; User Consent</h2>
+          <p>Automated jump frame analysis and LeCoach coaching reports rely on third-party AI processing (OpenAI) and require your explicit consent in the app. You may grant or revoke consent anytime in <strong>Profile → Settings → AI Data &amp; Privacy</strong>. AI-generated coaching reports are informational and should be combined with sound athletic judgment.</p>
+
+          <h2>6. Acceptable Use</h2>
+          <p>You agree not to misuse VertLab, attempt to reverse-engineer or disrupt our backend services, bypass rate limits or subscription entitlements, share revocable access codes without authorization, or upload unlawful, harmful, or non-consensual recordings of other people.</p>
+
+          <h2>7. Intellectual Property</h2>
+          <p>All VertLab branding, software, designs, training frameworks, illustrations, calculators, and editorial content are owned by Orious or its licensors and protected by applicable intellectual property laws. You retain ownership of the videos you record on your device.</p>
+
+          <h2>8. Termination &amp; Account Deletion</h2>
+          <p>You may stop using VertLab or delete your data at any time through in-app <strong>Profile → Delete All Local Data &amp; Cloud Account</strong> or our <a href="../delete-account/">Account Deletion page</a>. We may suspend or terminate access if these Terms are violated or to protect service security.</p>
+
+          <h2>9. Disclaimers &amp; Limitation of Liability</h2>
+          <p>VertLab is provided "as is" and "as available" without warranties of any kind, whether express or implied. To the maximum extent permitted by applicable law, Orious shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or for personal injury arising from physical training performed outside our supervision.</p>
+
+          <h2>10. Changes &amp; Contact</h2>
+          <p>We may update these Terms of Use from time to time; continued use after updates take effect constitutes acceptance of the revised terms. Questions can be directed to <a href="mailto:support@vertlab.app">support@vertlab.app</a>.</p>
+        </div>
+      </div>
+    </section>"""
+
+    terms_file = ROOT / "terms" / "index.html"
+    terms_file.parent.mkdir(parents=True, exist_ok=True)
+    terms_file.write_text(
+        render_page_shell(
+            title="Terms of Use | VertLab",
+            description="VertLab Terms of Use covering athletic safety disclaimers, App Store and Google Play subscriptions, AI consent, and user responsibilities.",
+            canonical_path="/terms/",
+            rel_prefix=rel_prefix,
+            active_nav="",
+            body_html=terms_body,
+            json_ld_blocks=[bc_ld],
+        ),
+        encoding="utf-8",
+    )
+    sitemap_urls.append(("/terms/", "0.55"))
+
+    # 6d. Delete Account & Data (/delete-account/index.html)
+    bc_html, bc_ld = make_breadcrumbs([("Home", "/"), ("Delete Account", None)], rel_prefix)
+    delete_body = f"""{bc_html}
+    <section class="page-hero">
+      <div class="wrap">
+        <span class="kicker"><span class="slashes"><i></i><i></i></span>Account &amp; Data Rights</span>
+        <h1 class="poster h1">Delete Your VertLab Account &amp; Data</h1>
+        <p class="page-meta">Operated by Orious · Contact: <a href="mailto:support@vertlab.app" style="color:var(--red);">support@vertlab.app</a></p>
+      </div>
+    </section>
+    <section>
+      <div class="wrap">
+        <div class="legal-body">
+          <p>You can permanently delete your VertLab local data and any optional linked cloud backup account either directly inside the mobile app or by submitting a request below without opening the app.</p>
+
+          <h2>Option 1: Delete Directly Inside the App (Fastest)</h2>
+          <ul>
+            <li>Open VertLab and go to the <strong>Profile</strong> tab.</li>
+            <li>If you enabled optional cloud backup, make sure you are signed in to your backup account.</li>
+            <li>Scroll to the bottom of Settings and tap <strong>Delete All Local Data &amp; Cloud Account</strong>, then confirm.</li>
+          </ul>
+          <p>This permanently deletes your local athlete profile, saved jump measurements, recordings, coaching history, workout logs, and requests deletion of your linked cloud account and backup records.</p>
+
+          <h2>Option 2: Request Deletion Outside the App</h2>
+          <p>Email <a href="mailto:support@vertlab.app?subject=VertLab%20Account%20and%20Data%20Deletion">support@vertlab.app</a> with the subject line <strong>VertLab Account and Data Deletion</strong>. Please include:</p>
+          <ul>
+            <li>The email address associated with your optional VertLab cloud backup account (if applicable).</li>
+            <li>Whether you want your entire cloud account deleted or specific backup records removed.</li>
+          </ul>
+          <p>Never send passwords or payment details by email. We may verify account ownership before deleting cloud records.</p>
+
+          <h2>What Is Deleted &amp; Important Notes</h2>
+          <ul>
+            <li><strong>Cloud records removed:</strong> Linked profile metadata, synced jump measurements, and synced training history.</li>
+            <li><strong>Local-only data:</strong> Videos and history stored exclusively on your phone must be removed from your device (via in-app deletion or uninstalling the app).</li>
+            <li><strong>Retained records:</strong> Store transaction receipts and minimal security or legal compliance records may be retained where required by law or store policies.</li>
+            <li><strong>Subscriptions:</strong> Deleting your VertLab data does <strong>not</strong> automatically cancel an active Apple App Store or Google Play subscription. Please cancel separately in your store account settings.</li>
+          </ul>
+          <p>Read full details in our <a href="../privacy/">Privacy Policy</a> or visit <a href="../support/">VertLab Support</a>.</p>
+        </div>
+      </div>
+    </section>"""
+
+    delete_file = ROOT / "delete-account" / "index.html"
+    delete_file.parent.mkdir(parents=True, exist_ok=True)
+    delete_file.write_text(
+        render_page_shell(
+            title="Delete Account & Data | VertLab",
+            description="How to permanently delete your VertLab local jump history, recordings, and optional cloud backup account inside or outside the app.",
+            canonical_path="/delete-account/",
+            rel_prefix=rel_prefix,
+            active_nav="",
+            body_html=delete_body,
+            json_ld_blocks=[bc_ld],
+        ),
+        encoding="utf-8",
+    )
+    sitemap_urls.append(("/delete-account/", "0.40"))
+
+    # 7. Write sitemap.xml & robots.txt
     url_entries = "\n".join(
         f"""  <url>
     <loc>{SITE_URL}{path}</loc>
@@ -1251,15 +1651,18 @@ def build() -> None:
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {url_entries}
 </urlset>
-"""
+""",
+        encoding="utf-8",
     )
     (ROOT / "robots.txt").write_text(
-        f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n"
+        f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n",
+        encoding="utf-8",
     )
 
     print(
         f"Built VertLab SEO site: {len(articles)} articles, {len(pillars)} pillar hubs, "
-        f"{len(tools)} interactive tools, /blog/, /tools/, sitemap.xml ({len(sitemap_urls)} URLs), robots.txt"
+        f"{len(tools)} interactive tools, /blog/, /tools/, /privacy/, /support/, /terms/, /delete-account/, "
+        f"sitemap.xml ({len(sitemap_urls)} URLs), robots.txt"
     )
 
 

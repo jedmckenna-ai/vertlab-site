@@ -1,0 +1,38 @@
+/*
+  X-Content-Type-Options: nosniff
+
+/*.html
+  Content-Type: text/html; charset=utf-8
+
+/
+  Content-Type: text/html; charset=utf-8
+
+/blog/*
+  Content-Type: text/html; charset=utf-8
+
+/tools/*
+  Content-Type: text/html; charset=utf-8
+
+/privacy/*
+  Content-Type: text/html; charset=utf-8
+
+/support/*
+  Content-Type: text/html; charset=utf-8
+
+/terms/*
+  Content-Type: text/html; charset=utf-8
+
+/delete-account/*
+  Content-Type: text/html; charset=utf-8
+
+/*.css
+  Content-Type: text/css; charset=utf-8
+
+/*.js
+  Content-Type: application/javascript; charset=utf-8
+
+/*.xml
+  Content-Type: application/xml; charset=utf-8
+
+/*.json
+  Content-Type: application/json; charset=utf-8

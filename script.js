@@ -1,17 +1,21 @@
 // ============================================================================
-// VertLab Website — Interactive Hero Phones, Frame Check, Coach & Early Access
+// VertLab Website — Interactive Hero Phones, Physics Demo, LeCoach, Waitlist & Support
 // ============================================================================
 
 const GRAVITY = 9.80665;
 const METERS_TO_INCHES = 39.37007874;
+const SUPPORT_EMAIL = 'support@vertlab.app';
+const WAITLIST_STORAGE_KEY = 'vertlab_waitlist_email_v1';
 
 document.addEventListener('DOMContentLoaded', () => {
   initMobileNav();
   initHeroPhoneFocus();
   initPhysicsLab();
-  initCoachDemo();
+  initLeCoachDemo();
   initWaitlistForms();
   initContactModal();
+  initSupportForm();
+  initCopyEmailButtons();
 });
 
 function initMobileNav() {
@@ -121,73 +125,100 @@ function initPhysicsLab() {
   render();
 }
 
-function initCoachDemo() {
-  const responses = {
-    limiters: {
-      question: "What's limiting my vertical right now?",
-      lead: 'From your latest jump analysis:',
-      bullets: [
-        'Quicker turnaround out of your countermovement (78°)',
-        'Drive through full hip extension at takeoff (166°)',
-      ],
+function initLeCoachDemo() {
+  const reports = {
+    standing: {
+      score: '27.1"',
+      delta: '↑ +2.3" (+9.3%)',
+      badge: 'Standing 2-Ft',
+      weakness: 'Shallow dip, early arm swing, limited hip extension',
+      improvement: '+2.3" in 4 weeks, sharper takeoff speed and knee drive',
+      focus: 'Build eccentric strength and explosive hip extension',
     },
-    plyos: {
-      question: 'How should I train plyos this week?',
-      lead: 'For your current power block:',
-      bullets: [
-        'Box Jumps 4×5 + Depth Jumps 3×5 twice weekly when fresh',
-        'Pair with Trap Bar Deadlifts (4×5) for explosive strength',
-      ],
+    approach: {
+      score: '31.6"',
+      delta: '↑ +2.8" (+9.7%)',
+      badge: 'Running 1-Ft',
+      weakness: 'Short penultimate stride reducing horizontal-to-vertical transfer',
+      improvement: 'Cleaner block-foot plant and higher peak airtime',
+      focus: 'Penultimate rhythm drills paired with reactive pogo bounds',
     },
-    penultimate: {
-      question: 'How do I improve my approach?',
-      lead: 'From your latest running jump:',
-      bullets: [
-        'Elongate your penultimate stride and stay low into the plant',
-        'Plant your block foot firmly to redirect speed upward',
-      ],
+    power: {
+      score: '29.4"',
+      delta: '↑ +1.9" (+6.9%)',
+      badge: 'Power Block',
+      weakness: 'Slower turnaround at the bottom of the countermovement',
+      improvement: 'Higher jump consistency across weekly retests',
+      focus: 'Contrast strength + crisp depth jumps 3 sessions/week',
     },
   };
 
-  const qEl = document.getElementById('coach-demo-question');
-  const leadEl = document.getElementById('coach-demo-lead');
-  const listEl = document.getElementById('coach-demo-bullets');
+  const scoreEl = document.getElementById('lecoach-score');
+  const deltaEl = document.getElementById('lecoach-delta');
+  const badgeEl = document.getElementById('lecoach-badge');
+  const weakEl = document.getElementById('lecoach-weakness');
+  const impEl = document.getElementById('lecoach-improvement');
+  const focusEl = document.getElementById('lecoach-focus');
 
-  document.querySelectorAll('[data-coach-prompt]').forEach((chip) => {
+  if (!weakEl) return;
+
+  document.querySelectorAll('[data-lecoach-report]').forEach((chip) => {
     chip.addEventListener('click', () => {
-      const key = chip.getAttribute('data-coach-prompt');
-      const data = key ? responses[key] : null;
+      const key = chip.getAttribute('data-lecoach-report');
+      const data = key ? reports[key] : null;
       if (!data) return;
 
       document
-        .querySelectorAll('[data-coach-prompt]')
+        .querySelectorAll('[data-lecoach-report]')
         .forEach((c) => c.classList.remove('active'));
       chip.classList.add('active');
 
-      if (qEl) qEl.textContent = data.question;
-      if (leadEl) leadEl.textContent = data.lead;
-      if (listEl) {
-        listEl.innerHTML = data.bullets.map((b) => `<li>${b}</li>`).join('');
-      }
+      if (scoreEl) scoreEl.textContent = data.score;
+      if (deltaEl) deltaEl.textContent = data.delta;
+      if (badgeEl) badgeEl.textContent = data.badge;
+      if (weakEl) weakEl.textContent = data.weakness;
+      if (impEl) impEl.textContent = data.improvement;
+      if (focusEl) focusEl.textContent = data.focus;
     });
   });
 }
 
+function isValidEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+}
+
 function initWaitlistForms() {
+  let savedEmail = '';
+  try {
+    savedEmail = localStorage.getItem(WAITLIST_STORAGE_KEY) || '';
+  } catch {
+    // ignore storage errors
+  }
+
   document.querySelectorAll('[data-waitlist-form]').forEach((form) => {
+    const status =
+      form.parentElement?.querySelector('[data-waitlist-status]') ?? null;
+    if (savedEmail && status) {
+      status.textContent = `You're on the VertLab early access list (${savedEmail}). We'll email you on launch day.`;
+    }
+
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const input = form.querySelector('input[type="email"]');
-      const status =
-        form.parentElement?.querySelector('[data-waitlist-status]') ?? null;
       const email = input ? input.value.trim() : '';
-      if (!email || !email.includes('@')) {
+      if (!isValidEmail(email)) {
         if (status) status.textContent = 'Please enter a valid email address.';
+        input?.focus();
         return;
       }
-      if (status) {
-        status.textContent = `You're on the VertLab early access list (${email}). We'll email you on launch day.`;
+      try {
+        localStorage.setItem(WAITLIST_STORAGE_KEY, email);
+      } catch {
+        // ignore storage errors
       }
+      document.querySelectorAll('[data-waitlist-status]').forEach((el) => {
+        el.textContent = `You're on the VertLab early access list (${email}). We'll email you on launch day.`;
+      });
       form.reset();
     });
   });
@@ -203,7 +234,7 @@ function initContactModal() {
   document.querySelectorAll('[data-open-modal]').forEach((trigger) => {
     trigger.addEventListener('click', (e) => {
       e.preventDefault();
-      if (titleEl) titleEl.textContent = trigger.getAttribute('data-open-modal') || 'Contact VertLab';
+      if (titleEl) titleEl.textContent = trigger.getAttribute('data-open-modal') || 'Contact VertLab Support';
       if (statusEl) statusEl.textContent = '';
       modal?.classList.add('open');
     });
@@ -216,7 +247,65 @@ function initContactModal() {
 
   form?.addEventListener('submit', (e) => {
     e.preventDefault();
-    if (statusEl) statusEl.textContent = 'Message received! The VertLab team will follow up soon.';
-    form.reset();
+    const emailInput = document.getElementById('modal-email');
+    const msgInput = document.getElementById('modal-message');
+    const email = emailInput ? emailInput.value.trim() : '';
+    const message = msgInput ? msgInput.value.trim() : '';
+    if (!isValidEmail(email) || !message) {
+      if (statusEl) statusEl.textContent = 'Please enter a valid email and message.';
+      return;
+    }
+    const subject = encodeURIComponent(titleEl?.textContent || 'VertLab Support');
+    const body = encodeURIComponent(`From: ${email}\n\n${message}`);
+    window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${subject}&body=${body}`;
+    if (statusEl) {
+      statusEl.textContent = `Opening your email client to send to ${SUPPORT_EMAIL}.`;
+    }
+  });
+}
+
+function initSupportForm() {
+  const form = document.getElementById('support-page-form');
+  if (!form) return;
+  const statusEl = document.getElementById('support-form-status');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const topicEl = document.getElementById('support-topic');
+    const emailEl = document.getElementById('support-email');
+    const msgEl = document.getElementById('support-message');
+    const topic = topicEl ? topicEl.value : 'General Support';
+    const email = emailEl ? emailEl.value.trim() : '';
+    const message = msgEl ? msgEl.value.trim() : '';
+
+    if (!isValidEmail(email) || !message) {
+      if (statusEl) statusEl.textContent = 'Please enter a valid email address and describe how we can help.';
+      return;
+    }
+
+    const subject = encodeURIComponent(`VertLab Support — ${topic}`);
+    const body = encodeURIComponent(`Reply-To: ${email}\nTopic: ${topic}\n\n${message}`);
+    window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${subject}&body=${body}`;
+    if (statusEl) {
+      statusEl.textContent = `Opening your email app addressed to ${SUPPORT_EMAIL}. You can also email us directly anytime.`;
+    }
+  });
+}
+
+function initCopyEmailButtons() {
+  document.querySelectorAll('[data-copy-email]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const email = btn.getAttribute('data-copy-email') || SUPPORT_EMAIL;
+      try {
+        await navigator.clipboard.writeText(email);
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => {
+          btn.textContent = orig;
+        }, 1800);
+      } catch {
+        window.location.href = `mailto:${email}`;
+      }
+    });
   });
 }
