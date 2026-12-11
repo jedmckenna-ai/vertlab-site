@@ -492,6 +492,7 @@ def render_page_shell(
   <link rel="stylesheet" href="{rel_prefix}styles.css?v=4" />
   <link rel="stylesheet" href="{rel_prefix}assets/blog.css?v=4" />
 {ld_scripts}
+  <script defer src="/analytics.js?v=1"></script>
 </head>
 <body>
 {render_header(rel_prefix, active_nav)}
@@ -499,7 +500,7 @@ def render_page_shell(
 {body_html}
   </main>
 {render_footer(rel_prefix)}
-  <script src="{rel_prefix}script.js?v=4" defer></script>
+  <script src="{rel_prefix}script.js?v=5" defer></script>
 {scripts_html}</body>
 </html>
 """

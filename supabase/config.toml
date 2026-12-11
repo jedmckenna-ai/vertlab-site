@@ -1,0 +1,3 @@
+project_id = "vertlab-site"
+[functions.website-waitlist]
+verify_jwt = false

@@ -188,38 +188,34 @@ function isValidEmail(email) {
 }
 
 function initWaitlistForms() {
-  let savedEmail = '';
-  try {
-    savedEmail = localStorage.getItem(WAITLIST_STORAGE_KEY) || '';
-  } catch {
-    // ignore storage errors
-  }
-
-  document.querySelectorAll('[data-waitlist-form]').forEach((form) => {
-    const status =
-      form.parentElement?.querySelector('[data-waitlist-status]') ?? null;
-    if (savedEmail && status) {
-      status.textContent = `You're on the VertLab early access list (${savedEmail}). We'll email you on launch day.`;
-    }
-
-    form.addEventListener('submit', (e) => {
+  document.querySelectorAll('[data-waitlist-form]').forEach((form, index) => {
+    const status = form.parentElement?.querySelector('[data-waitlist-status]');
+    // Old versions only stored an email locally; never treat that as a saved signup.
+    if (status) status.textContent = '';
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const input = form.querySelector('input[type="email"]');
-      const email = input ? input.value.trim() : '';
+      const button = form.querySelector('button[type="submit"]');
+      const email = input?.value.trim() || '';
       if (!isValidEmail(email)) {
         if (status) status.textContent = 'Please enter a valid email address.';
-        input?.focus();
-        return;
+        input?.focus(); return;
       }
+      button.disabled = true;
+      if (status) status.textContent = 'Saving your email...';
       try {
-        localStorage.setItem(WAITLIST_STORAGE_KEY, email);
-      } catch {
-        // ignore storage errors
-      }
-      document.querySelectorAll('[data-waitlist-status]').forEach((el) => {
-        el.textContent = `You're on the VertLab early access list (${email}). We'll email you on launch day.`;
-      });
-      form.reset();
+        const response = await fetch('https://oetgsxxbolrhhhesagae.supabase.co/functions/v1/website-waitlist', {
+          method: 'POST', headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({email, source: index === 0 ? 'hero' : 'footer', website: form.querySelector('[name="website"]')?.value || ''})
+        });
+        const result = await response.json();
+        if (!response.ok || !result.ok) throw new Error(result.error || 'Could not save your email. Please try again.');
+        if (status) status.textContent = "You're on the VertLab early access list. We'll email you on launch day.";
+        window.gtag?.('event', 'generate_lead', {method:'waitlist',form_location:index === 0 ? 'hero' : 'footer'});
+        form.reset();
+      } catch (error) {
+        if (status) status.textContent = error.message || 'Could not save your email. Please try again.';
+      } finally {button.disabled = false;}
     });
   });
 }
