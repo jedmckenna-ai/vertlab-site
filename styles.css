@@ -778,6 +778,37 @@ section {
   gap: 11px;
 }
 
+.phone-ui.phone-shot {
+  background: #ffffff;
+  color: var(--ink);
+  padding: 0;
+  min-height: 0;
+  gap: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.phone-ui.phone-shot .phone-notch {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 68px;
+  height: 15px;
+  background: #101114;
+  border-radius: 10px;
+  margin: 0;
+  z-index: 2;
+}
+
+.phone-ui.phone-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding-top: 18px;
+  background: #ffffff;
+}
+
 .phone-notch {
   width: 78px;
   height: 16px;
@@ -1056,6 +1087,29 @@ section {
 
 .mini-screen.tilted {
   transform: rotate(-2.5deg) translateY(8px);
+}
+
+.app-shot-frame {
+  background: #ffffff;
+  border-radius: 22px 22px 0 0;
+  border: 1px solid rgba(10, 10, 12, 0.1);
+  border-bottom: 0;
+  overflow: hidden;
+  box-shadow: 0 12px 30px -10px rgba(10, 10, 12, 0.18);
+  max-height: 360px;
+}
+
+.feature.red-card .app-shot-frame {
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 16px 36px -10px rgba(69, 4, 12, 0.45);
+}
+
+.app-shot-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  object-position: top center;
 }
 
 .bio-mini-grid {

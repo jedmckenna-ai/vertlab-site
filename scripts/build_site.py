@@ -1310,7 +1310,7 @@ def build() -> None:
       <div class="wrap">
         <span class="kicker"><span class="slashes"><i></i><i></i></span>Legal &amp; Privacy</span>
         <h1 class="poster h1">VertLab Privacy Policy</h1>
-        <p class="page-meta">Effective December 4, 2026 · Operated by Orious · Contact: <a href="mailto:support@vertlab.app" style="color:var(--red);">support@vertlab.app</a></p>
+        <p class="page-meta">Effective December 11, 2026 · Operated by Orious · Contact: <a href="mailto:support@vertlab.app" style="color:var(--red);">support@vertlab.app</a></p>
       </div>
     </section>
     <section>
@@ -1326,6 +1326,7 @@ def build() -> None:
             <li><strong>Local profile &amp; preferences:</strong> Optional height, weight, experience level, training schedule, equipment access, jump focus, unit preferences, and theme settings—all stored locally on your device.</li>
             <li><strong>Jump measurements &amp; workout history:</strong> Recorded jump heights, airtimes, timestamps, chosen takeoff/landing frame metadata, coaching reports, and completed workout logs stored on your device.</li>
             <li><strong>Camera &amp; photo library access:</strong> Used strictly when you record a jump in-app, import a video from your library, or export a recorded video back to your camera roll. Full raw video files remain on your device unless you explicitly opt into cloud video backup.</li>
+            <li><strong>Optional share-card preview links:</strong> Sharing directly via image export or saving to Photos stays offline on your device. If you explicitly opt in to generate a shareable preview link for platforms that require link previews, VertLab uploads only your rendered result card image to an unlisted link that is automatically deleted after 90 days.</li>
           </ul>
 
           <h2>2. AI Processing, OpenAI &amp; Explicit Consent</h2>
@@ -1335,7 +1336,7 @@ def build() -> None:
             <li><strong>LeCoach coaching reports &amp; technique feedback:</strong> Reviewing your measured jump metrics, selected jump frames, training profile, and progress history to generate personalized technique weaknesses, improvements, and next-focus recommendations.</li>
           </ul>
           <p><strong>Your explicit consent is required first.</strong> Before VertLab sends any jump images or performance metrics to OpenAI, the app presents a dedicated consent prompt explaining what is shared and with whom. No data is transmitted to OpenAI if you decline.</p>
-          <p><strong>Data minimization &amp; retention:</strong> VertLab sends only selected extracted still frames and relevant performance metrics—never your full raw video file. OpenAI API requests are sent over encrypted HTTPS with server-side response storage disabled (<code>store: false</code>) so your jump frames and data are not retained by OpenAI for model training. Minimal operational usage metadata (such as timestamp, model identifier, image count, token count, and latency) is logged on VertLab's backend strictly for rate limiting, abuse prevention, and cost controls.</p>
+          <p><strong>Data minimization &amp; retention:</strong> VertLab sends only selected extracted still frames and relevant performance metrics—never your full raw video file. OpenAI API requests are sent over encrypted HTTPS with server-side response storage disabled (<code>store: false</code>) so your jump frames and data are not retained by OpenAI for model training. Minimal operational usage metadata (such as timestamp, model identifier, image count, token count, and latency) is logged on VertLab's backend strictly for usage allowances, rate limiting, abuse prevention, and cost controls.</p>
           <p><strong>Revoking consent:</strong> You can revoke OpenAI sharing consent at any time in the app under <strong>Profile → Settings → AI Data &amp; Privacy</strong>. Once revoked, VertLab immediately stops sending data to OpenAI until you choose to re-enable consent.</p>
           <p>Please avoid capturing bystanders or unrelated personal information in jump videos or coaching prompts.</p>
 
@@ -1345,12 +1346,13 @@ def build() -> None:
 
           <h2>4. Website Waitlist &amp; Support Inquiries</h2>
           <p>When you join the early access waitlist on <code>vertlab.app</code> or email <a href="mailto:support@vertlab.app">support@vertlab.app</a>, we use your email address solely to notify you about launch updates or respond to your support request. We do not sell or share your email address with third-party marketers.</p>
+          <p>Waitlist emails are stored securely in Supabase for launch notifications. Contact <a href="mailto:support@vertlab.app">support@vertlab.app</a> to request removal. With your permission, Google Analytics measures website visits and successful waitlist signups. We do not send your email address or form contents to Google Analytics. You can decline analytics using the website prompt, or clear site data to reset your choice.</p>
 
           <h2>5. Service Providers &amp; Legal Compliance</h2>
           <p>VertLab works with trusted infrastructure and billing providers—including <strong>Supabase</strong>, <strong>OpenAI</strong>, <strong>RevenueCat</strong>, <strong>Apple</strong>, <strong>Google Play</strong>, and our static website hosting providers—solely to deliver measurement, coaching, backups, billing, security, and support. Standard network metadata (such as IP address, app version, and security logs) may be processed to keep the service reliable and secure. VertLab does not sell personal data, does not use personal data for targeted advertising, and displays no third-party ads.</p>
 
           <h2>6. Data Retention &amp; Your Choices</h2>
-          <p>Local app data stays on your device until you clear it, uninstall the app, or use in-app deletion. Backend operational logs and optional cloud backup records are retained only as long as needed to provide the service, enforce rate/cost limits, prevent abuse, and satisfy legal or billing obligations.</p>
+          <p>Local app data stays on your device until you clear it, uninstall the app, or use in-app deletion. Optional hosted share-card preview images are automatically deleted after 90 days (or sooner when you delete your account). Backend operational logs and optional cloud backup records are retained only as long as needed to provide the service, enforce rate/cost limits, prevent abuse, and satisfy legal or billing obligations.</p>
           <p>You can revoke camera or photo permissions in your device settings, revoke AI data sharing in VertLab Settings, cancel subscriptions in your App Store or Google Play account settings, or request access, correction, or deletion of your cloud data at any time.</p>
 
           <h2>7. Deleting Your Account &amp; Data</h2>
@@ -1370,7 +1372,7 @@ def build() -> None:
     privacy_file.write_text(
         render_page_shell(
             title="Privacy Policy | VertLab",
-            description="VertLab Privacy Policy covering on-device video storage, explicit OpenAI consent for jump analysis and LeCoach, data retention, and account deletion.",
+            description="VertLab Privacy Policy covering on-device video storage, explicit OpenAI consent for jump analysis and LeCoach, optional 90-day share-card previews, data retention, and account deletion.",
             canonical_path="/privacy/",
             rel_prefix=rel_prefix,
             active_nav="",
@@ -1385,23 +1387,23 @@ def build() -> None:
     support_faqs = [
         (
             "How do I get the most accurate vertical jump measurement?",
-            "Film from the side (profile view) with your full body and feet clearly visible and enough headroom above your head for the entire jump. Recording inside VertLab automatically locks to your camera's highest supported frame rate (up to 240 FPS) for tighter takeoff and landing timing.",
+            "Prop your phone still and film from the side, diagonally, or from behind with your full body, shoes, and floor line clearly visible in good lighting (front-facing also works, though heels are less visible). Recording inside VertLab automatically uses high-frame-rate capture with original timestamps. Under recommended recording conditions, vertical jump measurements are estimates typically within 1–2 inches.",
         ),
         (
             "What is LeCoach and how does it work?",
-            "LeCoach reviews your recorded jump measurements, progression trends, and workouts to generate structured coaching reports—highlighting your top technique weaknesses, recent improvements, and next training focus.",
+            "LeCoach reviews your recorded jump measurements, progression trends, and workouts to generate structured coaching reports—highlighting your top technique weaknesses, recent improvements, and next training focus. Coaching recommendations are for general athletic training and informational purposes only, not medical advice.",
         ),
         (
             "How does VertLab handle my videos and privacy?",
             "Full raw videos stay on your device by default. Before VertLab sends extracted still frames or performance metrics to OpenAI for jump analysis or LeCoach reports, we ask for your explicit consent. You can revoke consent anytime in Profile → Settings → AI Data & Privacy.",
         ),
         (
-            "How do subscriptions, free trials, and cancellations work?",
-            "VertLab Pro offers monthly and annual plans billed through Apple App Store or Google Play, with pricing shown in your local currency inside the app. Eligible new subscribers may see an introductory free trial in the store checkout sheet. You can manage or cancel anytime in your App Store or Google Play subscription settings.",
+            "How do subscriptions, free trials, and usage allowances work?",
+            "VertLab Pro offers monthly and annual plans billed through the Apple App Store or Google Play, with pricing shown in your local currency inside the app. Pro plans include up to 120 jump analyses, 120 technique analyses, and 120 LeCoach reports per rolling monthly cycle (usage limits apply). Eligible free trial users receive reduced allowances of up to 5 jump analyses, 5 technique analyses, and 5 LeCoach reports during the trial. Up to 5 failed or uncertain jump attempts per rolling week are forgiven before counting toward your allowance. Manage or cancel anytime in your store account settings.",
         ),
         (
             "Can I save my recorded jump videos to my phone's camera roll?",
-            "Yes. VertLab lets you export recorded jump videos directly to Apple Photos or Android Gallery at their original recorded frame rate (60, 120, or 240 FPS) without re-encoding.",
+            "Yes. VertLab lets you export recorded jump videos directly to Apple Photos or Android Gallery at their original recorded frame rate (60, 120, or 240 FPS) at normal real-time playback speed.",
         ),
         (
             "How do I delete my account and data?",
@@ -1498,7 +1500,7 @@ def build() -> None:
     support_file.write_text(
         render_page_shell(
             title="Support & FAQ | VertLab",
-            description="Get help with VertLab vertical jump measurement, LeCoach coaching reports, subscriptions, privacy controls, and account management.",
+            description="Get help with VertLab vertical jump measurement, LeCoach coaching reports, subscriptions, usage allowances, privacy controls, and account management.",
             canonical_path="/support/",
             rel_prefix=rel_prefix,
             active_nav="support",
@@ -1516,7 +1518,7 @@ def build() -> None:
       <div class="wrap">
         <span class="kicker"><span class="slashes"><i></i><i></i></span>Legal</span>
         <h1 class="poster h1">VertLab Terms of Use</h1>
-        <p class="page-meta">Effective December 4, 2026 · Operated by Orious · Contact: <a href="mailto:support@vertlab.app" style="color:var(--red);">support@vertlab.app</a></p>
+        <p class="page-meta">Effective December 11, 2026 · Operated by Orious · Contact: <a href="mailto:support@vertlab.app" style="color:var(--red);">support@vertlab.app</a></p>
       </div>
     </section>
     <section>
@@ -1528,25 +1530,30 @@ def build() -> None:
           <h2>2. Eligibility</h2>
           <p>You must be at least 13 years old to use VertLab. If you are under the age of legal majority in your jurisdiction, you must have permission from a parent or legal guardian to use the app and purchase any subscription.</p>
 
-          <h2>3. Fitness, Safety &amp; Measurement Disclaimer</h2>
+          <h2>3. Fitness, Safety &amp; Measurement Accuracy</h2>
           <div class="legal-callout">
             <strong>Important athletic safety notice:</strong> Vertical jumping, strength training, and plyometric workouts carry an inherent risk of injury. VertLab provides general athletic measurement and training information—it is <strong>not</strong> a medical device, clinical diagnostic tool, or substitute for professional medical or certified coaching advice.
           </div>
-          <p>Consult a qualified healthcare professional before starting any intensive jumping or strength program, especially if you have a history of knee, ankle, tendon, or back injuries. Stop exercising immediately if you experience sharp pain, dizziness, or discomfort. Jump height estimates depend on filming angle, lighting, camera frame rate, and consistent landing posture.</p>
+          <p>Consult a qualified healthcare professional before starting any intensive jumping or strength program, especially if you have a history of knee, ankle, tendon, or back injuries. Stop exercising immediately if you experience sharp pain, dizziness, or discomfort.</p>
+          <p><strong>Measurement accuracy:</strong> Vertical jump heights, airtimes, and related metrics generated by VertLab are <strong>estimates</strong>, typically within <strong>1–2 inches</strong> under recommended recording conditions (a fixed camera, clear side, diagonal, or rear angle, full body and shoes in frame, good lighting, and consistent takeoff and landing posture). VertLab measurements are not laboratory, optical-motion-capture, or force-plate certified, and actual accuracy varies with filming angle, lighting, motion blur, camera frame rate, and jump mechanics. You are encouraged to review and confirm detected takeoff and landing frames before saving results.</p>
 
-          <h2>4. Subscriptions, Trials &amp; Auto-Renewal</h2>
+          <h2>4. Subscriptions, Free Trials &amp; AI Usage Allowances</h2>
           <ul>
             <li><strong>VertLab Pro plans:</strong> Paid features are offered via auto-renewing monthly and annual subscriptions purchased through the Apple App Store or Google Play. Current pricing is displayed in your local currency inside the app before checkout.</li>
-            <li><strong>Introductory offers &amp; free trials:</strong> Where offered by the App Store or Google Play, eligible new subscribers may receive a free trial. Unless canceled at least 24 hours before the end of the trial or billing period, your subscription automatically renews at the stated store price.</li>
+            <li><strong>AI usage limits:</strong> Automated jump analysis, technique analysis, and LeCoach coaching reports are subject to fair-use monthly allowances—currently up to <strong>120 jump analyses</strong>, <strong>120 technique analyses</strong>, and <strong>120 LeCoach reports</strong> per rolling monthly cycle anchored to your signup date. Eligible new users who have not previously subscribed may also receive 1 complimentary onboarding jump analysis. Allowances may be reasonably adjusted over time to protect service reliability and performance.</li>
+            <li><strong>Free trials &amp; reduced allowances:</strong> Where offered by the Apple App Store or Google Play, eligible new subscribers may receive an introductory free trial. Free trial users receive reduced usage allowances—currently up to <strong>5 jump analyses</strong>, <strong>5 technique analyses</strong>, and <strong>5 LeCoach reports</strong> during the trial period. Full monthly allowances unlock once your paid subscription begins. Unless canceled at least 24 hours before the end of the trial or billing period, your subscription automatically renews at the stated store price.</li>
+            <li><strong>Failed &amp; unsuccessful analyses:</strong> If a jump clip cannot be reliably analyzed (for example, due to cropped feet, excessive blur, poor lighting, or a temporary service error), up to <strong>5 failed or uncertain jump attempts per rolling 7-day period are forgiven</strong> and do not count against your allowance. Unsuccessful attempts beyond 5 in a rolling week count toward your monthly allowance to prevent automated abuse. Reviewing or manually adjusting takeoff and landing frames on-device does not consume additional AI allowances.</li>
             <li><strong>Managing &amp; canceling:</strong> Subscriptions are billed and managed through your Apple ID or Google Play account settings. Uninstalling the app or deleting your VertLab account does not automatically cancel an active store subscription.</li>
             <li><strong>Refunds:</strong> Refunds are handled directly by Apple or Google Play under their respective store policies.</li>
           </ul>
 
-          <h2>5. AI Features &amp; User Consent</h2>
-          <p>Automated jump frame analysis and LeCoach coaching reports rely on third-party AI processing (OpenAI) and require your explicit consent in the app. You may grant or revoke consent anytime in <strong>Profile → Settings → AI Data &amp; Privacy</strong>. AI-generated coaching reports are informational and should be combined with sound athletic judgment.</p>
+          <h2>5. AI Features, Coaching Disclaimer &amp; User Consent</h2>
+          <p><strong>General athletic training only — not medical advice:</strong> LeCoach coaching reports, technique feedback, phase breakdowns, and personalized training programs are AI-generated recommendations intended strictly for general athletic training and informational purposes. They are <strong>not</strong> medical advice, physical therapy, injury rehabilitation, or clinical diagnosis, and should always be combined with sound athletic judgment and professional guidance where appropriate.</p>
+          <p>Automated jump frame analysis, technique feedback, and LeCoach coaching reports rely on third-party AI processing (OpenAI) and require your explicit consent in the app. You may grant or revoke consent anytime in <strong>Profile → Settings → AI Data &amp; Privacy</strong>.</p>
+          <p>If you choose to create an optional hosted share-card preview link for social sharing, you represent that you have the right to share that image; hosted preview cards are unlisted and automatically deleted after 90 days.</p>
 
           <h2>6. Acceptable Use</h2>
-          <p>You agree not to misuse VertLab, attempt to reverse-engineer or disrupt our backend services, bypass rate limits or subscription entitlements, share revocable access codes without authorization, or upload unlawful, harmful, or non-consensual recordings of other people.</p>
+          <p>You agree not to misuse VertLab, attempt to reverse-engineer or disrupt our backend services, bypass usage allowances, rate limits, or subscription entitlements, share revocable access codes without authorization, or upload unlawful, harmful, or non-consensual recordings of other people.</p>
 
           <h2>7. Intellectual Property</h2>
           <p>All VertLab branding, software, designs, training frameworks, illustrations, calculators, and editorial content are owned by Orious or its licensors and protected by applicable intellectual property laws. You retain ownership of the videos you record on your device.</p>
@@ -1568,7 +1575,7 @@ def build() -> None:
     terms_file.write_text(
         render_page_shell(
             title="Terms of Use | VertLab",
-            description="VertLab Terms of Use covering athletic safety disclaimers, App Store and Google Play subscriptions, AI consent, and user responsibilities.",
+            description="VertLab Terms of Use covering vertical jump measurement accuracy estimates, AI usage allowances, free trial limits, failed analyses, coaching disclaimers, and subscriptions.",
             canonical_path="/terms/",
             rel_prefix=rel_prefix,
             active_nav="",
