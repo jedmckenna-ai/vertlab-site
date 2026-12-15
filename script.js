@@ -211,7 +211,7 @@ function initWaitlistForms() {
         const result = await response.json();
         if (!response.ok || !result.ok) throw new Error(result.error || 'Could not save your email. Please try again.');
         if (status) status.textContent = "You're on the VertLab early access list. We'll email you on launch day.";
-        window.gtag?.('event', 'generate_lead', {method:'waitlist',form_location:index === 0 ? 'hero' : 'footer'});
+        window.vertlabAnalytics?.trackLead(index === 0 ? 'hero' : 'footer');
         form.reset();
       } catch (error) {
         if (status) status.textContent = error.message || 'Could not save your email. Please try again.';

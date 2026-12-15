@@ -43,3 +43,10 @@ All blog articles are authored as modular Markdown files so new guides (basketba
    python3 scripts/build_site.py
    ```
 3. Commit and push to `main` — GitHub Pages / static hosts deploy directly with zero runtime dependencies.
+
+
+## Website analytics — December 14, 2026
+
+Existing GA4 stream: G-ZSNW5ZJGZ2 (no new property created). Optional analytics uses the same short cookie notice as Gratefuller, equal Accept/Decline actions, and no global analytics preferences button. Visitors can reopen choices through Cookie settings on the Privacy page. Respect existing accepted/declined choices and Global Privacy Control. Withdrawal disables GA, removes GA cookies and suppresses waitlist lead events; URL/referrer query strings and submitted email/form contents are not sent. All pages load analytics.js?v=2.
+
+Verified JavaScript syntax and browser accept/decline/withdraw/reload flows. GA script is absent before consent and after withdrawal/reload, present after acceptance. Waitlist storage endpoint remains unchanged.
