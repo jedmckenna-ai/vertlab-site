@@ -1310,7 +1310,7 @@ def build() -> None:
       <div class="wrap">
         <span class="kicker"><span class="slashes"><i></i><i></i></span>Legal &amp; Privacy</span>
         <h1 class="poster h1">VertLab Privacy Policy</h1>
-        <p class="page-meta">Effective December 11, 2026 · Operated by Orious · Contact: <a href="mailto:support@vertlab.app" style="color:var(--red);">support@vertlab.app</a></p>
+        <p class="page-meta">Effective December 16, 2026 · Operated by Orious · Contact: <a href="mailto:support@vertlab.app" style="color:var(--red);">support@vertlab.app</a></p>
       </div>
     </section>
     <section>
@@ -1323,7 +1323,7 @@ def build() -> None:
           <h2>1. Information Used by VertLab</h2>
           <p>VertLab measures vertical jumps, builds personalized training programs, and generates LeCoach coaching reports. Depending on the features you choose to use, VertLab stores or processes:</p>
           <ul>
-            <li><strong>Local profile &amp; preferences:</strong> Optional height, weight, experience level, training schedule, equipment access, jump focus, unit preferences, and theme settings—all stored locally on your device.</li>
+            <li><strong>Local profile &amp; preferences:</strong> Age (to verify 13+ eligibility), optional height and weight, experience level, training schedule, equipment access, jump focus, unit preferences, and theme settings—all stored locally on your device.</li>
             <li><strong>Jump measurements &amp; workout history:</strong> Recorded jump heights, airtimes, timestamps, chosen takeoff/landing frame metadata, coaching reports, and completed workout logs stored on your device.</li>
             <li><strong>Camera &amp; photo library access:</strong> Used strictly when you record a jump in-app, import a video from your library, or export a recorded video back to your camera roll. Full raw video files remain on your device unless you explicitly opt into cloud video backup.</li>
             <li><strong>Optional share-card preview links:</strong> Sharing directly via image export or saving to Photos stays offline on your device. If you explicitly opt in to generate a shareable preview link for platforms that require link previews, VertLab uploads only your rendered result card image to an unlisted link that is automatically deleted after 90 days.</li>
@@ -1336,7 +1336,7 @@ def build() -> None:
             <li><strong>LeCoach coaching reports &amp; technique feedback:</strong> Reviewing your measured jump metrics, selected jump frames, training profile, and progress history to generate personalized technique weaknesses, improvements, and next-focus recommendations.</li>
           </ul>
           <p><strong>Your explicit consent is required first.</strong> Before VertLab sends any jump images or performance metrics to OpenAI, the app presents a dedicated consent prompt explaining what is shared and with whom. No data is transmitted to OpenAI if you decline.</p>
-          <p><strong>Data minimization &amp; retention:</strong> VertLab sends only selected extracted still frames and relevant performance metrics—never your full raw video file. OpenAI API requests are sent over encrypted HTTPS with server-side response storage disabled (<code>store: false</code>) so your jump frames and data are not retained by OpenAI for model training. Minimal operational usage metadata (such as timestamp, model identifier, image count, token count, and latency) is logged on VertLab's backend strictly for usage allowances, rate limiting, abuse prevention, and cost controls.</p>
+          <p><strong>Data minimization &amp; retention:</strong> VertLab sends only selected extracted still frames and relevant performance metrics—never your full raw video file. OpenAI API requests are sent over encrypted HTTPS with saved response storage disabled (<code>store: false</code>). Under OpenAI's API data usage policy, API inputs and outputs are not used to train OpenAI models; however, disabling response storage does not guarantee zero retention, and OpenAI may temporarily retain API logs for up to 30 days to monitor for abuse and safety compliance. Minimal operational usage metadata (such as timestamp, model identifier, image count, token count, and latency) is logged on VertLab's backend strictly for usage allowances, rate limiting, abuse prevention, and cost controls.</p>
           <p><strong>Revoking consent:</strong> You can revoke OpenAI sharing consent at any time in the app under <strong>Profile → Settings → AI Data &amp; Privacy</strong>. Once revoked, VertLab immediately stops sending data to OpenAI until you choose to re-enable consent.</p>
           <p>Please avoid capturing bystanders or unrelated personal information in jump videos or coaching prompts.</p>
 
@@ -1349,7 +1349,7 @@ def build() -> None:
           <p>Waitlist emails are stored securely in Supabase for launch notifications. Contact <a href="mailto:support@vertlab.app">support@vertlab.app</a> to request removal. With your permission, Google Analytics measures website visits and successful waitlist signups. We do not send your email address or form contents to Google Analytics. You can decline analytics using the website prompt, or clear site data to reset your choice.</p>
 
           <h2>5. Service Providers &amp; Legal Compliance</h2>
-          <p>VertLab works with trusted infrastructure and billing providers—including <strong>Supabase</strong>, <strong>OpenAI</strong>, <strong>RevenueCat</strong>, <strong>Apple</strong>, <strong>Google Play</strong>, and our static website hosting providers—solely to deliver measurement, coaching, backups, billing, security, and support. Standard network metadata (such as IP address, app version, and security logs) may be processed to keep the service reliable and secure. VertLab does not sell personal data, does not use personal data for targeted advertising, and displays no third-party ads.</p>
+          <p>VertLab works with trusted infrastructure and billing providers—including <strong>Supabase</strong>, <strong>OpenAI</strong>, <strong>RevenueCat</strong>, <strong>Apple</strong>, <strong>Google Play</strong>, and our static website hosting providers—solely to deliver measurement, coaching, backups, billing, security, and support. Standard network metadata (such as IP address, app version, and security logs) may be processed to keep the service reliable and secure. When you tap Instagram Stories to share a result card, VertLab passes an Instagram/Meta App ID locally to open the Instagram Story composer; VertLab includes no Meta advertising SDK and transmits no ad-tracking events. VertLab does not sell personal data, does not use personal data for targeted advertising, and displays no third-party ads.</p>
 
           <h2>6. Data Retention &amp; Your Choices</h2>
           <p>Local app data stays on your device until you clear it, uninstall the app, or use in-app deletion. Optional hosted share-card preview images are automatically deleted after 90 days (or sooner when you delete your account). Backend operational logs and optional cloud backup records are retained only as long as needed to provide the service, enforce rate/cost limits, prevent abuse, and satisfy legal or billing obligations.</p>
@@ -1518,7 +1518,7 @@ def build() -> None:
       <div class="wrap">
         <span class="kicker"><span class="slashes"><i></i><i></i></span>Legal</span>
         <h1 class="poster h1">VertLab Terms of Use</h1>
-        <p class="page-meta">Effective December 11, 2026 · Operated by Orious · Contact: <a href="mailto:support@vertlab.app" style="color:var(--red);">support@vertlab.app</a></p>
+        <p class="page-meta">Effective December 16, 2026 · Operated by Orious · Contact: <a href="mailto:support@vertlab.app" style="color:var(--red);">support@vertlab.app</a></p>
       </div>
     </section>
     <section>
@@ -1558,13 +1558,26 @@ def build() -> None:
           <h2>7. Intellectual Property</h2>
           <p>All VertLab branding, software, designs, training frameworks, illustrations, calculators, and editorial content are owned by Orious or its licensors and protected by applicable intellectual property laws. You retain ownership of the videos you record on your device.</p>
 
-          <h2>8. Termination &amp; Account Deletion</h2>
+          <h2 id="dmca">8. Copyright Infringement &amp; DMCA Takedown Policy</h2>
+          <p>Orious respects the intellectual property rights of others and responds promptly to valid notices of alleged copyright infringement under the Digital Millennium Copyright Act (17 U.S.C. § 512) regarding any user-uploaded content, including hosted share-card preview images or cloud-backed media.</p>
+          <p>To submit a copyright takedown notice, email our Copyright / DMCA Designated Agent at <a href="mailto:support@vertlab.app?subject=DMCA%20Takedown%20Notice">support@vertlab.app</a> (Attn: Copyright / DMCA Agent, Orious) with:</p>
+          <ul>
+            <li>Identification of the copyrighted work claimed to have been infringed;</li>
+            <li>Identification of the material claimed to be infringing, including the specific share-card URL or enough detail to locate it;</li>
+            <li>Your name, mailing address, telephone number, and email address;</li>
+            <li>A statement that you have a good-faith belief that the disputed use is not authorized by the copyright owner, its agent, or the law;</li>
+            <li>A statement, made under penalty of perjury, that the information in your notice is accurate and that you are the copyright owner or authorized to act on the owner's behalf; and</li>
+            <li>Your physical or electronic signature.</li>
+          </ul>
+          <p>Upon receiving a valid notice, we will promptly remove or disable access to the material and, in appropriate circumstances, terminate accounts of repeat infringers.</p>
+
+          <h2>9. Termination &amp; Account Deletion</h2>
           <p>You may stop using VertLab or delete your data at any time through in-app <strong>Profile → Delete All Local Data &amp; Cloud Account</strong> or our <a href="../delete-account/">Account Deletion page</a>. We may suspend or terminate access if these Terms are violated or to protect service security.</p>
 
-          <h2>9. Disclaimers &amp; Limitation of Liability</h2>
+          <h2>10. Disclaimers &amp; Limitation of Liability</h2>
           <p>VertLab is provided "as is" and "as available" without warranties of any kind, whether express or implied. To the maximum extent permitted by applicable law, Orious shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or for personal injury arising from physical training performed outside our supervision.</p>
 
-          <h2>10. Changes &amp; Contact</h2>
+          <h2>11. Changes &amp; Contact</h2>
           <p>We may update these Terms of Use from time to time; continued use after updates take effect constitutes acceptance of the revised terms. Questions can be directed to <a href="mailto:support@vertlab.app">support@vertlab.app</a>.</p>
         </div>
       </div>
